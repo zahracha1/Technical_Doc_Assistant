@@ -313,10 +313,10 @@ Le passage de `top_k = 3` à `top_k = 5` (mesuré avec la Query Expansion activ�
 
 ### 8.7 Génération
 
-Les réponses sur les 30 questions sont enregistrées dans `results/rag_generation_results*.json`. Observations :
+Les réponses sur les 30 questions sont enregistrées dans `results/rag_generation_results3*.json`. Observations :
 
 - Les **6 questions hors corpus** reçoivent toutes une réponse d'abstention, sans source inventée.
-- La qualité des réponses dépend du petit LLM local : voir les limites ci-dessous.
+- La qualité des réponses dépend du petit LLM local 
 
 ### 8.8 Analyse d'erreurs
 
@@ -324,7 +324,6 @@ Rapport complet : `results/error_analysis_report.txt`. Principales catégories :
 
 | Catégorie | Exemple | Cause probable |
 |---|---|---|
-| Écart de vocabulaire | Q08 *« send additional information using the URL »* | La question et la documentation (*query parameters*) n'emploient pas les mêmes termes |
 | Chunks voisins | Q01 *« declare a path parameter »* | `body.md` mentionne aussi les paramètres de chemin et passe devant `path-params.md` |
 | Lacune du corpus | Q17 *« try and except in Python »* | Le corpus contient la référence des exceptions, pas la syntaxe `try/except` |
 
