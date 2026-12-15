@@ -1,0 +1,188 @@
+
+{
+  "dataset_name": "Technical Documentation Retrieval Evaluation",
+  "version": "1.0",
+  "description": "Questions used to evaluate lexical, semantic and hybrid document retrieval methods.",
+  "queries": [
+    {
+      "query_id": "Q01",
+      "category": "lexical",
+      "question": "How can I declare a path parameter in FastAPI?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q02",
+      "category": "lexical",
+      "question": "How can I define query parameters?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q03",
+      "category": "lexical",
+      "question": "How can I define a request body?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q04",
+      "category": "lexical",
+      "question": "How does FastAPI handle errors?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q05",
+      "category": "lexical",
+      "question": "How can Python exceptions be handled?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q06",
+      "category": "lexical",
+      "question": "What are the built-in Python exceptions?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q07",
+      "category": "semantic",
+      "question": "How can I pass a value directly through a URL to a FastAPI endpoint?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q08",
+      "category": "semantic",
+      "question": "How can I send additional information to an API using the URL?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q09",
+      "category": "semantic",
+      "question": "How can an API receive structured data from a client?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q10",
+      "category": "semantic",
+      "question": "How can I make my application return an error when something goes wrong?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q11",
+      "category": "semantic",
+      "question": "What happens when Python encounters an exceptional situation?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q12",
+      "category": "semantic",
+      "question": "How can I validate incoming values in a FastAPI endpoint?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q13",
+      "category": "technical",
+      "question": "How can I create an endpoint that receives a user ID in the URL?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q14",
+      "category": "technical",
+      "question": "How can I declare an optional query parameter?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q15",
+      "category": "technical",
+      "question": "How can I create a POST endpoint that accepts user information?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q16",
+      "category": "technical",
+      "question": "How can I customize the response returned when an error occurs?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q17",
+      "category": "technical",
+      "question": "How can I use try and except to handle an exception in Python?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q18",
+      "category": "technical",
+      "question": "How can I describe the endpoints of an API using OpenAPI?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q19",
+      "category": "complex",
+      "question": "What is the difference between path parameters and query parameters?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q20",
+      "category": "complex",
+      "question": "How can I define an endpoint, receive data and handle errors?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q21",
+      "category": "complex",
+      "question": "How can I retrieve a user by ID and validate the received ID?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q22",
+      "category": "complex",
+      "question": "How can I create a user API with GET and POST operations?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q23",
+      "category": "complex",
+      "question": "How can I document request parameters, request bodies and responses?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q24",
+      "category": "complex",
+      "question": "How can I manage input errors and exceptions in a Python API?",
+      "expected_answerable": true
+    },
+    {
+      "query_id": "Q25",
+      "category": "out_of_corpus",
+      "question": "How can I deploy a FastAPI application to Kubernetes?",
+      "expected_answerable": false
+    },
+    {
+      "query_id": "Q26",
+      "category": "out_of_corpus",
+      "question": "How can I configure PostgreSQL replication?",
+      "expected_answerable": false
+    },
+    {
+      "query_id": "Q27",
+      "category": "out_of_corpus",
+      "question": "How can I implement OAuth2 authentication in a production application?",
+      "expected_answerable": false
+    },
+    {
+      "query_id": "Q28",
+      "category": "out_of_corpus",
+      "question": "How can I deploy a React application using Docker?",
+      "expected_answerable": false
+    },
+    {
+      "query_id": "Q29",
+      "category": "out_of_corpus",
+      "question": "How can I optimize a MySQL database?",
+      "expected_answerable": false
+    },
+    {
+      "query_id": "Q30",
+      "category": "out_of_corpus",
+      "question": "How can I implement JWT authentication with refresh tokens?",
+      "expected_answerable": false
+    }
+  ]
+}

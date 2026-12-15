@@ -1,0 +1,92 @@
+[
+    {
+        "query_id": "Q10",
+        "question": "How can I make my application return an error when something goes wrong?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "To return errors in your FastAPI application when something goes wrong, follow these steps:\n\n1. **Raise `HTTPException`**: Use `HTTPException` instead of returning values. This ensures the error is sent to the client via HTTP status codes.  \n   Example:  \n   ```python\n   from fastapi import HTTPException\n\n   def get_item(id: int):\n       if id < 1:\n           raise HTTPException(status_code=400, detail=\"Invalid item ID\")\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1]\n\n2. **Use Appropriate Status Codes**:  \n   - **400**: For client errors (e.g., invalid data).  \n   - **404**: For server errors (e.g., item not found).  \n   - **500**: For internal server errors.  \n\n3. **Include Detailed Errors**:  \n   Use the `detail` parameter to provide meaningful error messages.  \n   Example:  \n   ```python\n   raise HTTPException(status_code=404, detail=\"Item not found\")\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2]\n\n4. **Handle Custom Exceptions**:  \n   Define custom exceptions (e.g., `UnicornException`) and register them globally with `@app.exception_handler()`.  \n   Example:  \n   ```python\n   @app.exception_handler(UnicornException)\n   def unicorn_exception_handler(request, exc):\n       return JSONResponse(status_code=500, content={\"message\": str(exc)})\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5]\n\n5. **Use `RequestValidationError` for Validation**:  \n   For validation errors, use `RequestValidationError` to expose the invalid data.  \n   Example:  \n   ```python\n   from fastapi import Request, RequestValidationError\n\n   def validate_request(request: Request):\n       try:\n           data = request.json()\n           # validation logic\n       except RequestValidationError as e:\n           raise RequestValidationError(e) from None\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5]\n\n6. **Add Custom Headers (Optional)**:  \n   Add custom headers for security or logging.  \n   Example:  \n   ```python\n   raise HTTPException(status_code=403, detail=\"Forbidden\", headers={\"X-Custom-Header\": \"value\"})\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2]\n\n**Sources**:  \n- [Handling Errors](https://docs.fastapi.org/en/latest/reference/#handling-errors)  \n- [HTTPException Usage](https://docs.fastapi.org/en/latest/reference/#httpexception)  \n- [Custom Exceptions](https://docs.fastapi.org/en/latest/reference/#custom-exceptions)",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5791343450546265
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5231541395187378
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5085586905479431
+            }
+        ],
+        "execution_time_seconds": 190.476,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q14",
+        "question": "How can I declare an optional query parameter?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "To declare an optional query parameter in FastAPI, you can set its default value to `None`. This tells FastAPI that the parameter is optional and should use the default value if not provided. \n\nFor example, in a function definition, you can write:\n```python\ndef my_function(q: Optional[str] = None):\n    ...\n```\nHere, `q` is an optional query parameter of type `str`, and it defaults to `None` if not provided.\n\n### Key Points:\n- **Optional Parameters**: Set `default=None` to make a parameter optional.\n- **Default Behavior**: If the parameter is not provided, FastAPI uses the default value (`None` in this case).\n- **Type Conversion**: FastAPI automatically converts the string value from the URL to the specified type (e.g., `str` for `q`).\n\nExample usage:\n```python\ndef my_function(q: Optional[str] = None):\n    if q is not None:\n        print(q)\n    else:\n        print(\"q is not provided\")\n```\nThis allows the function to handle cases where `q` is omitted or explicitly set in the URL.\n\nSources:  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2]  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.6055412292480469
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5420530438423157
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.4922165274620056
+            }
+        ],
+        "execution_time_seconds": 111.345,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q15",
+        "question": "How can I create a POST endpoint that accepts user information?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "Pour créer un endpoint POST qui accepte des informations d'un utilisateur, vous devez définir l'endpoint `/users` avec l'opération `createUser`, et spécifier le corps de la requête avec les paramètres requis. Voici les étapes :\n\n1. **Définir l'endpoint** : Configurez l'endpoint `/users` avec l'opération `createUser`.\n2. **Spécifier le corps de la requête** : Mettez à jour le corps de la requête avec les champs requis (`name`, `email`, `age`) et leur type correct.\n3. **Gérer les réponses** : Configurez les réponses 201 (succès) et 400 (erreur de données).\n\nExemple de code pour l'endpoint POST :\n```python\n@app.post(\"/users\")\ndef createUser(item: Item):\n    # Logique de création d'utilisateur\n    return {\"message\": \"Utilisateur créé\"}\n```\n\nSources utilisées :\n[SOURCE: OPENAPI_USERS_API_YAML_CHUNK_1]",
+        "sources": [
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.37037768959999084
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.14292600750923157
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.13753193616867065
+            }
+        ],
+        "execution_time_seconds": 90.948,
+        "status": "success",
+        "error": null
+    }
+]

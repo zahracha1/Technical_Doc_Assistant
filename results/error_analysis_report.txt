@@ -1,0 +1,217 @@
+======================================================================
+  RAPPORT D'ANALYSE D'ERREURS — Technical Doc Assistant
+======================================================================
+  Retriever principal : Semantic
+  Évaluation sur : 30 requêtes (24 sur 30 avec jugements complets)
+
+
+── 1. RÉSUMÉ COMPARATIF DES RETRIEVERS ─────────────────────────
+
+  Retriever                         MRR moyen
+  ────────────────────────────── ────────────
+  TF-IDF                                0.611
+  BM25                                  0.514
+  Hybrid (BM25 + Semantic)              0.847
+  Semantic                              0.875
+  Semantic + Cross-Encoder              0.806
+
+  → Le Semantic seul est le meilleur retriever global (MRR=0.875).
+  → Le Cross-Encoder DÉGRADE les résultats (MRR : 0.875 → 0.806).
+    Ce résultat contre-intuitif est analysé en détail en section 3.
+
+── 2. ÉCHECS COMPLETS DU SEMANTIC RETRIEVER (MRR = 0) ──────────
+
+  Nombre d'échecs complets : 8 / 30 (27%)
+
+  ┌─ [Q01] Catégorie : LEXICAL
+  │  Question  : How can I declare a path parameter in FastAPI?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  │  Type d'erreur : Désalignement lexical-sémantique
+  │  Explication :
+  │    • La requête utilise le terme exact 'path parameter' présent dans le corpus.
+  │    • Le modèle Semantic (all-MiniLM-L6-v2) rapproche 'path parameter' de chunks généraux sur les 'body' et 'first steps' plutôt que des chunks dédiés.
+  │    • BM25 réussit mieux (MRR=0.5) car il fait une correspondance lexicale directe.
+  │    • Cause : le modèle d'embedding généraliste lisse les termes techniques précis..
+  │  Recommandation : Utiliser un modèle d'embedding spécialisé en code/documentation (ex. 'sentence-transformers/multi-qa-MiniLM-L6-cos-v1') ou appliquer un hybrid retriever en augmentant le poids BM25 pour les requêtes à fort contenu lexical technique.
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q08] Catégorie : SEMANTIC
+  │  Question  : How can I send additional information to an API using the URL?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,1
+  │  Type d'erreur : Paraphrase éloignée / requête vague
+  │  Explication :
+  │    • La question 'send additional information via URL' est une paraphrase indirecte de 'query parameters'.
+  │    • Le mot-clé 'URL' oriente le modèle vers des chunks généraux sur les URLs et les endpoints, pas vers les chunks sur les query params.
+  │    • Le relevance score = 1 (pertinence faible) pour le seul chunk récupéré.
+  │    • Cause : paraphrase sémantiquement distante du vocabulaire exact du corpus..
+  │  Recommandation : Augmenter la taille du corpus avec plus de variantes lexicales (data augmentation), ou appliquer une expansion de requête (HyDE : générer un document hypothétique avant l'embedding pour mieux aligner la requête avec les chunks).
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q25] Catégorie : OUT_OF_CORPUS
+  │  Question  : How can I deploy a FastAPI application to Kubernetes?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q26] Catégorie : OUT_OF_CORPUS
+  │  Question  : How can I configure PostgreSQL replication?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q27] Catégorie : OUT_OF_CORPUS
+  │  Question  : How can I implement OAuth2 authentication in a production application?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q28] Catégorie : OUT_OF_CORPUS
+  │  Question  : How can I deploy a React application using Docker?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q29] Catégorie : OUT_OF_CORPUS
+  │  Question  : How can I optimize a MySQL database?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q30] Catégorie : OUT_OF_CORPUS
+  │  Question  : How can I implement JWT authentication with refresh tokens?
+  │  Métriques : P@3=0.00 | Recall@3=0.00 | MRR=0.000
+  │  Chunks récupérés (relevances) : 0,0,0
+  └─────────────────────────────────────────────────────────────────
+
+
+── 3. DÉGRADATION DU CROSS-ENCODER (CE vs SEMANTIC) ────────────
+
+  Requêtes dégradées par le Cross-Encoder : 4 / 30
+  Requêtes améliorées                     : 1 / 30
+  Sans changement                          : 25 / 30
+
+  Explication générale :
+  Le Cross-Encoder (ms-marco-MiniLM-L-6-v2) est entraîné sur MS MARCO,
+  un dataset de recherche web. Sa distribution diffère de la documentation
+  technique : il privilégie la correspondance de surface (match lexical)
+  sur la pertinence fonctionnelle du chunk pour la tâche documentaire.
+
+  ┌─ [Q07] SEMANTIC
+  │  Question : How can I pass a value directly through a URL to a FastAPI endpoint?
+  │  MRR : Semantic=1.000 → Cross-Encoder=0.000  (Δ=-1.000)
+  │  Sem  relevances : 2,0,2
+  │  CE   relevances : 0,0,0
+  │  Type : Réordonnancement erroné par le Cross-Encoder
+  │  Cause : Le Semantic place correctement PATH_PARAMS_CHUNK_2 (relevance=2) en position 1 (MRR=1.0). Le Cross-Encoder le déplace hors du top-3 : il réordonne en faveur de FIRST-STEPS_CHUNK_6 ...
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q20] COMPLEX
+  │  Question : How can I define an endpoint, receive data and handle errors?
+  │  MRR : Semantic=1.000 → Cross-Encoder=0.500  (Δ=-0.500)
+  │  Sem  relevances : 3,0,0
+  │  CE   relevances : 0,3,2
+  │  Type : Dégradation sur requête complexe multi-aspects
+  │  Cause : Q20 couvre 3 aspects (endpoint, receive data, handle errors). Le Semantic place HANDLING-ERRORS_CHUNK_1 (relevance=3) en 1ère position. Le Cross-Encoder lui préfère HANDLING-ERRORS...
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q21] COMPLEX
+  │  Question : How can I retrieve a user by ID and validate the received ID?
+  │  MRR : Semantic=1.000 → Cross-Encoder=0.500  (Δ=-0.500)
+  │  Sem  relevances : 3,0,0
+  │  CE   relevances : 0,3,0
+  │  Type : Confusion sur les entités similaires
+  │  Cause : Q21 porte sur 'retrieve user by ID + validate ID'. Le Semantic trouve OPENAPI_USERS_API_YAML_CHUNK_1 (relevance=3) en 1er — chunk le plus pertinent. Le Cross-Encoder le remplace pa...
+  └─────────────────────────────────────────────────────────────────
+
+  ┌─ [Q12] SEMANTIC
+  │  Question : How can I validate incoming values in a FastAPI endpoint?
+  │  MRR : Semantic=0.500 → Cross-Encoder=0.333  (Δ=-0.167)
+  │  Sem  relevances : 0,3,3
+  │  CE   relevances : 0,0,3
+  │  Type : Réordonnancement sous-optimal sur requête technique précise
+  │  Cause : Le Semantic place correctement PATH-PARAMS_MD_CHUNK (relevance=3) en position 2 (MRR=0.5). Le Cross-Encoder le déplace en position 3 au profit d'INDEX_CHUNK_16 (relevance=0), ce qu...
+  └─────────────────────────────────────────────────────────────────
+
+
+── 4. ANALYSE PAR CATÉGORIE DE REQUÊTE ─────────────────────────
+
+  Catégorie              Total   Échecs     Taux    MRR moy
+  ──────────────────── ─────── ──────── ──────── ──────────
+  complex                    6        0       0%      1.000
+  lexical                    6        1      17%      0.833
+  out_of_corpus              6        6     100%      0.000
+  semantic                   6        1      17%      0.667
+  technical                  6        0       0%      1.000
+
+  Observations :
+  • Les requêtes 'complex' et 'technical' ont 0% d'échec complet.
+  • Les requêtes 'semantic' (paraphrases) sont les plus difficiles :
+    le modèle doit comprendre l'intention sans correspondance lexicale exacte.
+  • Les requêtes 'lexical' échouent quand un terme technique précis est absent
+    du voisinage sémantique appris par le modèle (ex. 'path parameter').
+
+── 5. ANALYSE DU RECALL FAIBLE (R@3 = 0.275 pour Semantic) ─────
+
+  Le recall@3 global de 0.275 indique que le système ne retrouve en moyenne
+  que 27.5% des chunks pertinents dans le top-3. Causes identifiées :
+
+  a) TAILLE DU CORPUS LIMITÉE mais TAILLE DES JUGEMENTS ÉTENDUE
+     • Plusieurs chunks différents peuvent être pertinents pour une même question.
+     • Le top-3 est trop petit pour couvrir toute la diversité pertinente.
+     → Évaluer aussi Recall@10 pour mieux comprendre la couverture.
+
+  b) CHUNKING TROP FIN
+     • Un sujet (ex. 'path parameters') est éclaté sur plusieurs petits chunks.
+     • Trouver chunk_2 mais pas chunk_3 et chunk_5 pénalise fortement le recall.
+     → Tester un chunking avec overlap ou des chunks plus larges.
+
+  c) DISTRIBUTION DE PERTINENCE MULTI-CHUNKS
+     • 30 requêtes × plusieurs chunks pertinents = beaucoup à couvrir avec top-3.
+     → Augmenter top_k à 5 dans la démo finale pour améliorer le recall.
+
+── 6. RECOMMANDATIONS POUR AMÉLIORATION ────────────────────────
+
+  1. [Court terme] Remplacer le Cross-Encoder par un retriever hybride avec RRF pondéré
+     Impact attendu : Évite la dégradation observée (MRR 0.875 → 0.806) avec un gain faible
+
+  2. [Court terme] Augmenter top_k à 5 dans la démo RAG
+     Impact attendu : Améliore le recall sans coût de calcul significatif
+
+  3. [Moyen terme] Utiliser 'multi-qa-MiniLM-L6-cos-v1' à la place de 'all-MiniLM-L6-v2'
+     Impact attendu : Modèle optimisé pour la recherche documentaire Q&A
+
+  4. [Moyen terme] Appliquer HyDE (Hypothetical Document Embedding) pour les requêtes vagues
+     Impact attendu : Génère un document hypothétique avant embedding → meilleur alignement requête-chunk
+
+  5. [Long terme] Fine-tuner le Cross-Encoder sur des paires (question, chunk FastAPI)
+     Impact attendu : Corrige le désalignement MS MARCO → documentation technique
+
+  6. [Long terme] Implémenter la décomposition de requêtes pour les requêtes 'complex'
+     Impact attendu : Améliore la couverture multi-aspects de Q20, Q21
+
+
+── 7. CONCLUSION ───────────────────────────────────────────────
+
+  Le système Semantic Retriever (all-MiniLM-L6-v2 + FAISS IndexFlatIP)
+  est le meilleur retriever pour ce corpus avec MRR=0.875 et P@3=0.653.
+
+  Points forts :
+  • Excellente performance sur les requêtes 'complex' et 'technical' (0% d'échec).
+  • Surpasse BM25 et TF-IDF sur toutes les métriques.
+
+  Limites identifiées :
+  • Désalignement sémantique sur les termes techniques précis (Q01).
+  • Paraphrases éloignées non couvertes par le corpus (Q08).
+  • Cross-Encoder inadapté au domaine documentation (MRR -7.9%).
+  • Recall@3 limité par la taille de top-k et le chunking fin.
+
+  Le résultat le plus important de cette analyse est que l'ajout d'un
+  Cross-Encoder pré-entraîné sur MS MARCO DÉGRADE les performances sur
+  de la documentation technique. Ce résultat négatif est précieux :
+  il démontre l'importance du domain shift dans le choix des modèles de reranking.
+
+======================================================================
+  Fin du rapport | Généré par error_analysis.py
+======================================================================

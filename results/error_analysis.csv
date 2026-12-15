@@ -1,0 +1,31 @@
+query_id,question,category,fail_type,semantic_mrr,semantic_p3,ce_mrr,ce_vs_semantic_delta,sem_relevances,error_type
+Q01,How can I declare a path parameter in FastAPI?,lexical,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",Désalignement lexical-sémantique
+Q02,How can I define query parameters?,lexical,succes,1.0,1.0,1.0,0.0,"3,3,2",
+Q03,How can I define a request body?,lexical,succes,1.0,0.6666666666666666,1.0,0.0,"3,0,3",
+Q04,How does FastAPI handle errors?,lexical,succes,1.0,0.6666666666666666,1.0,0.0,"3,0,2",
+Q05,How can Python exceptions be handled?,lexical,succes,1.0,0.3333333333333333,1.0,0.0,"2,0,1",
+Q06,What are the built-in Python exceptions?,lexical,succes,1.0,1.0,1.0,0.0,"3,2,3",
+Q07,How can I pass a value directly through a URL to a FastAPI endpoint?,semantic,succes,1.0,0.6666666666666666,0.0,-1.0,"2,0,2",Réordonnancement erroné par le Cross-Encoder
+Q08,How can I send additional information to an API using the URL?,semantic,echec_complet,0.0,0.0,0.0,0.0,"0,0,1",Paraphrase éloignée / requête vague
+Q09,How can an API receive structured data from a client?,semantic,succes,0.5,0.6666666666666666,1.0,0.5,"0,3,2",
+Q10,How can I make my application return an error when something goes wrong?,semantic,succes,1.0,0.6666666666666666,1.0,0.0,"3,3,0",
+Q11,What happens when Python encounters an exceptional situation?,semantic,succes,1.0,1.0,1.0,0.0,"3,2,3",
+Q12,How can I validate incoming values in a FastAPI endpoint?,semantic,succes,0.5,0.6666666666666666,0.3333333333333333,-0.16666666666666669,"0,3,3",Réordonnancement sous-optimal sur requête technique précise
+Q13,How can I create an endpoint that receives a user ID in the URL?,technical,succes,1.0,0.6666666666666666,1.0,0.0,"3,3,0",
+Q14,How can I declare an optional query parameter?,technical,succes,1.0,1.0,1.0,0.0,"3,2,2",
+Q15,How can I create a POST endpoint that accepts user information?,technical,succes,1.0,0.6666666666666666,1.0,0.0,"3,3,0",
+Q16,How can I customize the response returned when an error occurs?,technical,succes,1.0,1.0,1.0,0.0,"2,3,2",
+Q17,How can I use try and except to handle an exception in Python?,technical,succes,1.0,0.3333333333333333,1.0,0.0,"2,0,0",
+Q18,How can I describe the endpoints of an API using OpenAPI?,technical,succes,1.0,0.3333333333333333,1.0,0.0,"3,0,0",
+Q19,What is the difference between path parameters and query parameters?,complex,succes,1.0,1.0,1.0,0.0,"2,2,2",
+Q20,"How can I define an endpoint, receive data and handle errors?",complex,succes,1.0,0.3333333333333333,0.5,-0.5,"3,0,0",Dégradation sur requête complexe multi-aspects
+Q21,How can I retrieve a user by ID and validate the received ID?,complex,succes,1.0,0.3333333333333333,0.5,-0.5,"3,0,0",Confusion sur les entités similaires
+Q22,How can I create a user API with GET and POST operations?,complex,succes,1.0,0.6666666666666666,1.0,0.0,"3,0,2",
+Q23,"How can I document request parameters, request bodies and responses?",complex,succes,1.0,1.0,1.0,0.0,"2,2,3",
+Q24,How can I manage input errors and exceptions in a Python API?,complex,succes,1.0,1.0,1.0,0.0,"3,3,3",
+Q25,How can I deploy a FastAPI application to Kubernetes?,out_of_corpus,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",
+Q26,How can I configure PostgreSQL replication?,out_of_corpus,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",
+Q27,How can I implement OAuth2 authentication in a production application?,out_of_corpus,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",
+Q28,How can I deploy a React application using Docker?,out_of_corpus,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",
+Q29,How can I optimize a MySQL database?,out_of_corpus,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",
+Q30,How can I implement JWT authentication with refresh tokens?,out_of_corpus,echec_complet,0.0,0.0,0.0,0.0,"0,0,0",

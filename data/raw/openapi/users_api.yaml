@@ -1,0 +1,62 @@
+openapi: 3.0.3
+
+info:
+  title: Users API
+  description: API de test pour la gestion des utilisateurs
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000
+
+paths:
+  /users:
+    get:
+      summary: Récupérer la liste des utilisateurs
+      operationId: getUsers
+      responses:
+        "200":
+          description: Liste des utilisateurs récupérée
+
+    post:
+      summary: Créer un utilisateur
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+              properties:
+                name:
+                  type: string
+                  description: Nom de l'utilisateur
+                email:
+                  type: string
+                  description: Adresse email
+                age:
+                  type: integer
+                  description: Age de l'utilisateur
+      responses:
+        "201":
+          description: Utilisateur créé
+        "400":
+          description: Données invalides
+
+  /users/{user_id}:
+    get:
+      summary: Récupérer un utilisateur par son identifiant
+      operationId: getUserById
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Utilisateur trouvé
+        "404":
+          description: Utilisateur introuvable

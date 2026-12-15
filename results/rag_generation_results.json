@@ -1,0 +1,902 @@
+[
+    {
+        "query_id": "Q01",
+        "question": "How can I declare a path parameter in FastAPI?",
+        "category": "lexical",
+        "expected_answerable": true,
+        "answer": "To declare a path parameter in FastAPI, you can use the `@app.get(\"/\")` decorator and define the parameter name as the path part. Here's how:\n\n1. **Use the `@app.get(\"/\")` decorator** to define a route.\n2. **Declare the path parameter** by including the parameter name in the route URL.\n3. **Assign the parameter name** to the function parameter.\n\nExample:\n```python\n@app.get(\"/items/{id}\")\ndef get_item(id: str):\n    return {\"item\": id}\n```\n\n**Explanation:**\n- The route `/items/{id}` identifies the path parameter `id`.\n- The function parameter `id` is used as the path parameter.\n- If a parameter is also declared in the path, FastAPI uses it as a path parameter.\n\n**Sources:**\n[SOURCE: MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_6]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_4",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.5933828353881836
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_6",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.5695756673812866
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.561545729637146
+            }
+        ],
+        "execution_time_seconds": 128.852,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q02",
+        "question": "How can I define query parameters?",
+        "category": "lexical",
+        "expected_answerable": true,
+        "answer": "To define query parameters in FastAPI, follow these steps:\n\n1. **Declare Parameters Without Path Prefix**:  \n   Non-path parameters (e.g., `skip`, `limit`) are automatically treated as query parameters. Example:  \n   ```python\n   def items(skip: int = 0, limit: int = 10) -> List[Item]:\n       ...\n   ```\n\n2. **Set Defaults for Optional Parameters**:  \n   Use `None` as the default to make parameters optional. Example:  \n   ```python\n   def items(q: Optional[str] = None) -> List[Item]:\n       ...\n   ```\n\n3. **Require Parameters Explicitly**:  \n   To make a parameter required, omit its default value. Example:  \n   ```python\n   def items(needy: str) -> List[Item]:\n       ...\n   ```\n\n4. **Handle Type Conversion**:  \n   FastAPI converts values like `bool` (e.g., `True`/`False`) and `int`/`str` values (e.g., `1`/`\"on\"`) to their respective types. Example:  \n   ```python\n   def items(short: bool = False) -> List[Item]:\n       ...\n   ```\n\n5. **Ensure Proper Detection**:  \n   Query parameters are detected by name, regardless of order. Example:  \n   ```python\n   def items(item_id: str, skip: int = 0, limit: int = 10) -> List[Item]:\n       ...\n   ```\n\n**Examples**:  \n- **Optional**:  \n  ```python\n  def items(q: Optional[str] = None) -> List[Item]:\n      ...\n  ```  \n- **Required**:  \n  ```python\n  def items(needy: str) -> List[Item]:\n      ...\n  ```  \n- **Type Conversion**:  \n  ```python\n  def items(short: bool = False) -> List[Item]:\n      ...\n  ```\n\n**Sources**:  \n[DOCUMENT 1]([SOURCE: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1]), [DOCUMENT 2]([SOURCE: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2]), [DOCUMENT 3]([SOURCE: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3])",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.6114237308502197
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5722746849060059
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5388200879096985
+            }
+        ],
+        "execution_time_seconds": 145.422,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q03",
+        "question": "How can I define a request body?",
+        "category": "lexical",
+        "expected_answerable": true,
+        "answer": "To define a request body in FastAPI, you can use Pydantic models, which allow you to declare data structures (like JSON objects) with type annotations. Here's how to do it:\n\n1. **Import Pydantic's `BaseModel`**  \n   Use `from pydantic import BaseModel` to import the base class.\n\n2. **Create a Data Model**  \n   Define a class that inherits from `BaseModel` and annotate its attributes with types. For optional fields, use `None` to indicate they are not required.\n\n   ```python\n   from pydantic import BaseModel\n\n   class Item(BaseModel):\n       name: str\n       price: float\n       is_offer: bool | None = None\n   ```\n\n3. **Use the Model in Routes**  \n   In your route functions, pass the model as a parameter. For example, in a `PUT` route, the request body is parsed into the model:\n\n   ```python\n   @app.put(\"/items/{item_id}\")\n   def update_item(item_id: int, item: Item):\n       return {\"item_name\": item.name, \"item_id\": item_id}\n   ```\n\n4. **Access the Body**  \n   The request body is automatically parsed into the model's attributes. You can access them directly (e.g., `item.price`).\n\n5. **Handle Errors**  \n   If the body is invalid, FastAPI will return a `RequestValidationError` containing the parsed body. You can use this to debug or log errors.\n\n---\n\n**Sources used**:  \n- [Pydantic models for request bodies](https://pydantic.dev/docs/quickstart/models/)  \n- [FastAPI route parameters and models](https://fastapi.tiangolo.com/docs/quickstart/)  \n\nJe ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.6772228479385376
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.45105084776878357
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_11",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.44402241706848145
+            }
+        ],
+        "execution_time_seconds": 151.051,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q04",
+        "question": "How does FastAPI handle errors?",
+        "category": "lexical",
+        "expected_answerable": true,
+        "answer": "FastAPI handles errors by allowing custom exception handlers through the `@app.exception_handler()` decorator, which can catch specific exceptions like `UnicornException` and return custom HTTP responses. It also includes default handlers for common issues like invalid requests (e.g., `RequestValidationError`), which can be overridden by defining custom handlers. FastAPI integrates with Starlette's exception handling, enabling reuse of default handlers from `fastapi.exception_handlers` via imports like `from starlette.exceptions import HTTPException as StarletteHTTPException`. \n\nSources:  \n[DOCUMENT 1: Handling Errors]([SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3])  \n[DOCUMENT 3: Reuse FastAPI's Exception Handlers]([SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_6])",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5669729113578796
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.530511200428009
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_6",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5186781883239746
+            }
+        ],
+        "execution_time_seconds": 95.815,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q05",
+        "question": "How can Python exceptions be handled?",
+        "category": "lexical",
+        "expected_answerable": true,
+        "answer": "To handle Python exceptions, you can use the `try`-`except` block to catch specific exceptions. Here's how:\n\n1. **Basic Structure**:  \n   Use `try` to enclose code that may raise an exception, and `except` to specify the exception class (or a subclass) to catch.  \n   ```python\n   try:\n       # code that may raise an exception\n   except ValueError:\n       # handle ValueError specifically\n   ```\n\n2. **Handling Derived Classes**:  \n   Except clauses handle exceptions derived from the specified class (but not those from which it is derived).  \n   ```python\n   try:\n       # code\n   except IndexError:\n       # handle IndexError specifically\n   ```\n\n3. **Context Attributes**:  \n   Use `__context__` (or `__cause__`) to access the cause of the exception.  \n   ```python\n   try:\n       # code\n   except IndexError as e:\n       print(f\"IndexError: {e.__context__}\")\n   ```\n\n4. **Preserving Tracebacks**:  \n   Use `with_traceback` to preserve the traceback when raising a new exception.  \n   ```python\n   try:\n       # code\n   except IndexError:\n       tb = sys.exc_info()[2]\n       raise OtherException(...) with_traceback(tb)\n   ```\n\n5. **User Code**:  \n   User code can raise built-in exceptions to test handlers or report errors. However, avoid raising inappropriate errors to prevent unexpected behavior.\n\nSources:  \n[SOURCE: chunk_id: HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1]  \n[SOURCE: chunk_id: HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3]",
+        "sources": [
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.7558396458625793
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.6114683151245117
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_12",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.5992622375488281
+            }
+        ],
+        "execution_time_seconds": 124.21,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q06",
+        "question": "What are the built-in Python exceptions?",
+        "category": "lexical",
+        "expected_answerable": true,
+        "answer": "Les exceptions built-in en Python sont des classes qui dérivent de `BaseException`. Elles incluent des exemples comme `ValueError`, `KeyError`, `TypeError`, `IndexError`, etc. Les classes de base comme `Exception` sont utilisées pour créer des exceptions personnalisées, tandis que les classes comme `BaseException` sont les classes de base des exceptions. Il est recommandé de ne pas dériver des exceptions de `BaseException` pour des classes utilisateur, car cela peut entraîner des problèmes de compatibilité. Les exceptions built-in peuvent être générées par l'interpréteur ou des fonctions built-in, et elles ont souvent un \"associated value\" pour décrire l'erreur. Il est également conseillé de éviter de dériver des exceptions de plusieurs types, car cela peut causer des conflits de mémoire.\n\nSources utilisées :\n[SOURCE: chunk_id=HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1] [SOURCE: chunk_id=HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3]",
+        "sources": [
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.8348366022109985
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.66550612449646
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_17",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.64484703540802
+            }
+        ],
+        "execution_time_seconds": 93.703,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q07",
+        "question": "How can I pass a value directly through a URL to a FastAPI endpoint?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "Pour passer un valeur directement via une URL à une endpoint FastAPI, vous utilisez des **paramètres de chemin** (`path parameters`). Ces paramètres sont spécifiés dans la URL en tant que partie du chemin, par exemple `/items/5` pour un paramètre `item_id` requis et de type `int`.\n\n### Explication détaillée :\n1. **Paramètres de chemin** : Ils sont passés via le **chemin de l'URL** (ex. `/items/5`). Le serveur vérifie que la valeur correspond au type spécifié (par exemple, `int`).\n2. **Validation** : Si le paramètre est requis, il doit être un nombre entier. Un valeur comme `\"foo\"` ou `4.2` (float) entraînera une erreur, comme illustré dans le document [SOURCE: chunk_id].\n3. **Exemple** : Pour passer `5` en `item_id`, vous utilisez l'URL `/items/5`. Le serveur vérifie que `5` est un entier et répond avec une réponse JSON comme `{ \"item_id\": 5 }`.\n\n### Source utilisée :\n[SOURCE: chunk_id]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2",
+                "document_title": "Path Params",
+                "filename": "path-params.md",
+                "score": 0.5215325355529785
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.5020666718482971
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_10",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.49953892827033997
+            }
+        ],
+        "execution_time_seconds": 159.259,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q08",
+        "question": "How can I send additional information to an API using the URL?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "To send additional information to an API using the URL, you typically use the **request body** (also known as the \"payload\") with HTTP methods like `POST`, `PUT`, or `PATCH`. Here's how it works:\n\n1. **Use the Request Body**: The data you want to send is included in the request body (e.g., JSON, form data, etc.).\n2. **Specify the Method**: Use `POST` (most common) or other methods like `PUT` or `PATCH` to indicate that the body contains the data.\n3. **Example**: For a `POST` request, you can send a JSON payload like:\n   ```json\n   {\n     \"name\": \"Foo\",\n     \"description\": \"An optional description\",\n     \"price\": 45.2\n   }\n   ```\n   This is declared using Pydantic models (e.g., `BaseModel`) as shown in [DOCUMENT 1].\n\n4. **Tools**: FastAPI automatically parses the request body into Python data types (e.g., `int`, `str`) based on the content type (e.g., `application/json`).\n\n---\n\n**Sources**:  \n[DOCUMENT 1] [DOCUMENT 2]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.4517134726047516
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_3",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.41370314359664917
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+                "document_title": "Path Params",
+                "filename": "path-params.md",
+                "score": 0.392935574054718
+            }
+        ],
+        "execution_time_seconds": 126.479,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q09",
+        "question": "How can an API receive structured data from a client?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "To receive structured data from a client, an API typically uses **Pydantic models** to validate and parse the data sent in the **request body**. Here's how it works:\n\n1. **Send Data via Request Body**: The client sends data (e.g., JSON) in the HTTP request body using methods like `POST`, `PUT`, `DELETE`, or `PATCH`.  \n2. **Use Pydantic Models**: The API defines a Python class (e.g., `BaseModel`) that specifies the structure of the data. This class is imported and used to validate the incoming data.  \n3. **Validation**: The API checks that the data conforms to the model's specifications (e.g., required fields, data types, default values). For example, a `PUT` request might validate that a `name` field is a `str` and a `price` field is a `float`.  \n4. **Automatic Conversion**: The API converts the JSON data in the request body into the model's attributes, ensuring type safety and correctness.  \n\nExample:  \n```python\nfrom pydantic import BaseModel\n\nclass Item(BaseModel):\n    name: str\n    price: float\n    is_offer: bool = False  # Optional\n\n@app.put(\"/items/{item_id}\")\ndef update_item(item_id: int, item: Item):\n    # Validate and process the data\n    return {\"item_name\": item.name, \"item_price\": item.price}\n```\n\nThis approach ensures structured data is validated, parsed, and used correctly by the API.  \n\n**Sources**:  \n[SOURCE: MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1]  \n[SOURCE: MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.48317664861679077
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.4620554447174072
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.40831345319747925
+            }
+        ],
+        "execution_time_seconds": 133.708,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q10",
+        "question": "How can I make my application return an error when something goes wrong?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "To return errors in your application, you can use `HTTPException` for standard errors and custom exceptions for specific cases. Here's how:\n\n1. **Use `HTTPException`** for standard errors (e.g., 404 Not Found):\n   - Raise `HTTPException` with the appropriate status code (e.g., `404` for \"Not Found\").\n   - Example: When an item doesn't exist, raise `HTTPException[404]`.\n\n2. **Custom Exceptions** for specific errors:\n   - Define custom exceptions (e.g., `UnicornException`) and handle them globally with `@app.exception_handler()`.\n   - Example: Handle `UnicornException` with a custom handler to return a 418 status code and JSON error message.\n\n3. **Global Exception Handlers**:\n   - Use `@app.exception_handler()` to override default handlers for validation errors (e.g., `RequestValidationError`).\n   - Example: Catch `RequestValidationError` and customize the response.\n\n4. **Error Messages**:\n   - Ensure responses include clear error messages (e.g., `\"Oops! yolo did something. There goes a rainbow...\"` for `UnicornException`).\n\nSources:\n- [DOCUMENT 1: Handling Errors](https://github.com/tiangolo/fastapi/blob/main/docs_src/handling_errors/tutorial001.py)  \n- [DOCUMENT 2: Custom Exceptions & Global Handlers](https://github.com/tiangolo/fastapi/blob/main/docs_src/handling_errors/tutorial003.py)",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4404951333999634
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4072522521018982
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_13",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.40416228771209717
+            }
+        ],
+        "execution_time_seconds": 123.601,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q11",
+        "question": "What happens when Python encounters an exceptional situation?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "When Python encounters an exceptional situation, it raises an instance of one of the built-in exception classes (e.g., `OverflowError`, `RecursionError`, `ReferenceError`, etc.), which are derived from `BaseException`. These exceptions provide an associated value that details the error, often as a string or tuple of information. The exception context includes attributes like `__cause__` and `__context__` to track the error's origin. User code can raise these exceptions to handle errors, but they must be cautious as they can be subclassed to create custom exceptions. The documentation specifies that exceptions are raised for errors not covered by other categories, and they can be caught using `except` clauses in `try` statements. \n\nSources:  \n[DOCUMENT 1: OverflowError, PythonFinalizationError, RecursionError, ReferenceError]  \n[DOCUMENT 2: ConnectionRefusedError, ConnectionResetError, FileExistsError, FileNotFoundError, InterruptedError, IsADirectoryError, NotADirectoryError, PermissionError, ProcessLookupError, TimeoutError]  \n[DOCUMENT 3: Built-in exceptions and their associated values]",
+        "sources": [
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_9",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.5097814798355103
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_15",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.5097111463546753
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.5038589835166931
+            }
+        ],
+        "execution_time_seconds": 141.462,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q12",
+        "question": "How can I validate incoming values in a FastAPI endpoint?",
+        "category": "semantic",
+        "expected_answerable": true,
+        "answer": "Pour valider les valeurs entrantes dans une endpoint de FastAPI, vous pouvez utiliser des modèles Pydantic, qui fournissent une validation automatique et des détails sur les types et les champs requis. Voici les étapes clés :\n\n1. **Définir un modèle Pydantic** :  \n   Créez un modèle qui décrit les données attendues, en spécifiant les champs requis, leurs types et options (par exemple `None` pour les champs optionnels).  \n   ```python\n   from pydantic import BaseModel\n\n   class Item(BaseModel):\n       name: str\n       price: float\n       is_offer: bool = False\n   ```\n\n2. **Utiliser le modèle dans l'endpoint** :  \n   Associez le modèle à votre endpoint en utilisant `Depends` ou `Query`/`Path` pour contrôler la validation.  \n   ```python\n   from fastapi import Depends, Query, Path\n\n   def get_item(item_id: Path[int], q: Query[str] = None):\n       return {\"item_name\": item.name, \"item_id\": item_id, \"q\": q}\n   ```\n\n3. **Gérer les erreurs de validation** :  \n   FastAPI affiche des erreurs claires si les valeurs ne correspondent pas aux attentes (par exemple, un `int` pour un paramètre `Path`).  \n   Exemple d'erreur :  \n   ```json\n   {\n     \"detail\": [\n       {\n         \"type\": \"int_parsing\",\n         \"loc\": [\"path\", \"item_id\"],\n         \"msg\": \"Input should be a valid integer, unable to parse string as an integer\",\n         \"input\": \"foo\"\n       }\n     ]\n   }\n   ```\n\n4. **Documentation via OpenAPI** :  \n   Le schema généré par FastAPI (via `openapi.json`) permet de créer des documents interactifs (Swagger UI, ReDoc) pour expliquer les validations.\n\n**Sources utilisées** :  \n- [Pydantic documentation](https://docs.pydantic.dev/) [SOURCE: DOCUMENT 3]  \n- Exemples d'erreurs de validation [SOURCE: DOCUMENT 2]  \n- Configuration des endpoints avec `Path` et `Query` [SOURCE: DOCUMENT 1]  \n\nCette approche combine validation automatique, documentation claire et support de génération de code.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.5204362869262695
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2",
+                "document_title": "Path Params",
+                "filename": "path-params.md",
+                "score": 0.47955891489982605
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.4722936749458313
+            }
+        ],
+        "execution_time_seconds": 161.387,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q13",
+        "question": "How can I create an endpoint that receives a user ID in the URL?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "Pour créer un endpoint qui reçoit un ID d'utilisateur dans la URL, vous pouvez suivre ces étapes :\n\n1. **Définir l'endpoint** : Utilisez le format `/users/{user_id}` où `{user_id}` est un paramètre de chemin (path parameter).\n2. **Spécifier le paramètre** : Assurez-vous que le paramètre est marqué comme requis (`required`) et que sa typologie est définie (par exemple, `int`).\n3. **Gérer la validation** : Le framework FastAPI automatise la conversion des valeurs de la URL en données prises en charge (par exemple, `3` au lieu de `\"3\"`).\n\nExemple de code (en pseudo-code) :\n```python\n@app.get(\"/users/{user_id}\")\ndef get_user(user_id: int) -> dict:\n    # Logique de récupération de l'utilisateur\n    return {\"user_id\": user_id}\n```\n\nSources utilisées :\n[SOURCE: OPENAPI_USERS_API_YAML_CHUNK_1]  \n[SOURCE: MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1]",
+        "sources": [
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.3497297465801239
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+                "document_title": "Path Params",
+                "filename": "path-params.md",
+                "score": 0.3386504054069519
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_5",
+                "document_title": "Path Params",
+                "filename": "path-params.md",
+                "score": 0.23633740842342377
+            }
+        ],
+        "execution_time_seconds": 155.536,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q14",
+        "question": "How can I declare an optional query parameter?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "To declare an optional query parameter in FastAPI, you can set its default value to `None`. This tells FastAPI that the parameter is optional and should use the default value if not provided. \n\nExample:\n```python\n@app.get(\"/items/{item_id}\")\ndef get_item(item_id: str = \"default\", q: str = None) -> dict:\n    return {\"item_id\": item_id, \"q\": q}\n```\n\nIn this example, `q` is an optional query parameter with a default value of `None`. If the URL lacks the `q` parameter, FastAPI will use `None` and validate it accordingly. \n\nSources:  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2]  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5831871032714844
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5424463748931885
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.4224231243133545
+            }
+        ],
+        "execution_time_seconds": 100.38,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q15",
+        "question": "How can I create a POST endpoint that accepts user information?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "Pour créer un endpoint POST qui accepte des informations d'un utilisateur, vous devez définir un modèle Pydantic avec les champs requis et optionnels. Voici les étapes :\n\n1. **Définir le modèle Pydantic** :  \n   Créez une classe héritant de `BaseModel` et spécifiez les champs `name` (obligatoire), `email` (obligatoire), et `age` (optionnel).  \n   ```python\n   from pydantic import BaseModel\n\n   class User(BaseModel):\n       name: str\n       email: str\n       age: int = None\n   ```\n\n2. **Configurer l'endpoint** :  \n   Utilisez l'endpoint `/users` avec le corps de requête en JSON. Les champs `name` et `email` sont obligatoires, tandis que `age` est optionnel.  \n   ```yaml\n   POST /users\n   Parameters: []\n   Request body: {\"name\": \"John\", \"email\": \"john@example.com\", \"age\": 30}\n   Responses: \n       201: {\"description\": \"Utilisateur créé\"}\n       400: {\"description\": \"Données invalides\"}\n   ```\n\n3. **Gérer les erreurs** :  \n   Si les données sont invalides (ex. : `age` n'est pas un entier), le répondeur `400` est envoyé.\n\n**Sources utilisées** :  \n[SOURCE: OPENAPI_USERS_API_YAML_CHUNK_1]  \n[SOURCE: MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1]",
+        "sources": [
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.3694891035556793
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.26029670238494873
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_3",
+                "document_title": "Path Params",
+                "filename": "path-params.md",
+                "score": 0.23623426258563995
+            }
+        ],
+        "execution_time_seconds": 192.37,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q16",
+        "question": "How can I customize the response returned when an error occurs?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "To customize the response returned when an error occurs in FastAPI, you can leverage the `RequestValidationError` and override the default error handlers. Here's how:\n\n1. **Use `RequestValidationError`**:  \n   When raising an error, pass a `dict` or other value to the `detail` parameter. This allows you to customize the error message or additional data.  \n   Example:  \n   ```python\n   @app.exception_handler(RequestValidationError)\n   def validation_error_handler(request: Request, exc: RequestValidationError) -> Response:\n       return PlainTextResponse(str(exc.detail), status_code=422)\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4]\n\n2. **Add Custom Headers**:  \n   Use the `headers` parameter in `HTTPException` to add custom headers.  \n   Example:  \n   ```python\n   raise HTTPException(status_code=404, detail=\"Item not found\", headers={\"Custom-Header\": \"Value\"})\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2]\n\n3. **Override Default Error Handlers**:  \n   Override the default error handlers (e.g., `HTTPException` or `RequestValidationError`) to customize the response format.  \n   Example:  \n   ```python\n   @app.exception_handler(HTTPException)\n   def http_exception_handler(request: Request, exc: HTTPException) -> Response:\n       return PlainTextResponse(str(exc.detail), status_code=exc.status_code)\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2]\n\n4. **Use `PlainTextResponse` for Plain Text**:  \n   Replace JSON responses with plain text for validation errors.  \n   Example:  \n   ```python\n   return PlainTextResponse(str(exc.detail), status_code=422)\n   ```  \n   [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4]\n\n**Sources used**:  \n- [MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4] for `RequestValidationError` and custom headers.  \n- [MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2] for overriding `HTTPException` and custom headers.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4763498306274414
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4738782048225403
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4040040671825409
+            }
+        ],
+        "execution_time_seconds": 123.005,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q17",
+        "question": "How can I use try and except to handle an exception in Python?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question. \n\nLa documentation mentionne que les exceptions doivent être des instances de classes dérivées de BaseException et que le bloc try/except gère les exceptions spécifiques, mais elle ne fournit pas d'exemples de code ou de syntaxe spécifique pour utiliser try/except. Il est nécessaire de préciser que le code doit inclure une structure comme `try: ... except ExceptionType: ...`, mais les détails spécifiques ne sont pas disponibles dans le contexte fourni.",
+        "sources": [
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.6473209857940674
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_6",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5331681370735168
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4950770139694214
+            }
+        ],
+        "execution_time_seconds": 79.051,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q18",
+        "question": "How can I describe the endpoints of an API using OpenAPI?",
+        "category": "technical",
+        "expected_answerable": true,
+        "answer": "To describe the endpoints of an API using OpenAPI, you need to define a structured schema that includes the following elements:\n\n1. **Paths**: Define the URLs (paths) of your API, such as `/items/` or `/users/`.\n2. **Operations**: Specify the HTTP methods (e.g., `GET`, `POST`, `PUT`, `DELETE`) for each path.\n3. **Parameters**: Define input parameters for each operation, including their types, descriptions, and required status.\n4. **Responses**: Describe the expected responses (e.g., `200 OK`, `404 Not Found`) and their content.\n5. **Tags**: Group related endpoints for easier navigation.\n\n### Steps to Implement:\n1. **Generate the OpenAPI Schema**:\n   - Use FastAPI's built-in tools to generate the `openapi.json` file. This file defines the API's structure using the OpenAPI standard.\n   - Example: The `openapi.json` file includes the path `/items/` with the `GET` operation, which is handled by the `@app.get(\"/\")` decorator.\n\n2. **Use Path Operation Decorators**:\n   - Decorators like `@app.get(\"/\")` specify the path and operation (e.g., `GET`) for a function. This tells FastAPI how to map the function to the URL and HTTP method.\n\n3. **Generate Documentation**:\n   - Tools like **Swagger UI** or **Redoc** consume the `openapi.json` file to generate interactive documentation. These tools allow you to explore endpoints, view parameters, and test API calls.\n\n### Example:\nIn your code, define the endpoint using a decorator:\n```python\n@app.get(\"/items/\")\ndef get_items():\n    return {\"items\": [\"item1\", \"item2\"]}\n```\nThis will generate a `openapi.json` file with the path `/items/` and operation `GET`, which is then used by Swagger UI or Redoc to display the endpoint.\n\n### Key Points:\n- The `openapi.json` file is generated automatically by FastAPI when you run `uvicorn main:app --reload`.\n- The OpenAPI schema includes details like parameters, responses, and tags, which are essential for documenting the API.\n- Tools like Swagger UI and Redoc use this schema to create interactive documentation, allowing users to test endpoints directly.\n\nSources used:\n- [DOCUMENT 1: OpenAPI and JSON Schema](https://github.com/OAI/OpenAPI-Specification)\n- [DOCUMENT 2: Path Operation Decorators](https://fastapi.tiangolo.com/docs/)\n- [DOCUMENT 3: OpenAPI and JSON Schema](https://fastapi.tiangolo.com/img/index/index-01-swagger-ui-simple.png)",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.6572134494781494
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_7",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.47640830278396606
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_3",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.4346052408218384
+            }
+        ],
+        "execution_time_seconds": 161.079,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q19",
+        "question": "What is the difference between path parameters and query parameters?",
+        "category": "complex",
+        "expected_answerable": true,
+        "answer": "La différence entre les paramètres de chemin (path parameters) et les paramètres de requête (query parameters) réside dans leur position dans l'URL et leur utilisation :\n\n1. **Position dans l'URL** :  \n   - Les **paramètres de chemin** sont situés dans le **chemin de l'URL** (ex : `/items/foo-item`), tandis que les **paramètres de requête** sont après le `?` (ex : `?skip=0&limit=10`).  \n   - Exemple : `http://127.0.0.1:8000/items/foo-item` (chemin) vs `http://127.0.0.1:8000/items/foo-item?needy=sooooneedy` (requête).\n\n2. **Utilisation** :  \n   - Les **paramètres de chemin** sont utilisés pour identifier des ressources (ex : `item_id` dans `/items/foo-item`), tandis que les **paramètres de requête** sont utilisés pour filtrer, trier ou ajouter des conditions (ex : `skip` ou `limit`).\n\n3. **Gestion des valeurs** :  \n   - Les **paramètres de chemin** ne peuvent pas avoir de valeur par défaut (ils doivent être explicités), tandis que les **paramètres de requête** peuvent avoir des valeurs par défaut (ex : `skip=0` par défaut).  \n   - Les **paramètres de chemin** sont détectés par leur nom (ex : `item_id`), tandis que les **paramètres de requête** sont également détectés par leur nom, mais leur position dans l'URL les distingue.\n\n4. **Validation** :  \n   - Les **paramètres de chemin** sont automatiquement validés en fonction de leur type (ex : `int` pour `limit`), tandis que les **paramètres de requête** sont convertis en types spécifiés (ex : `bool` pour `short`).\n\n**Sources utilisées** :  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1]  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2]  \n[SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3]",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.7113531827926636
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5435684323310852
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+                "document_title": "Query Params",
+                "filename": "query-params.md",
+                "score": 0.5212057828903198
+            }
+        ],
+        "execution_time_seconds": 156.284,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q20",
+        "question": "How can I define an endpoint, receive data and handle errors?",
+        "category": "complex",
+        "expected_answerable": true,
+        "answer": "To define an endpoint, receive data, and handle errors in FastAPI, follow these steps:\n\n1. **Define the Endpoint**: Use `HTTPException` to raise errors. For example, when a request is invalid, raise `HTTPException` with a status code (e.g., `400`) and a `detail` field containing the invalid data.  \n   Example:  \n   ```python\n   from fastapi import HTTPException\n\n   def invalid_data_handler():\n       raise HTTPException(status_code=400, detail={\"error\": \"Invalid data\"})\n   ```\n\n2. **Receive Data**: Use `RequestValidationError` to log or return the received data when validation fails.  \n   Example:  \n   ```python\n   from fastapi import Request, Depends, HTTPException\n\n   def validate_request(request: Request):\n       data = request.json()\n       if not data.get(\"size\").isdigit():\n           raise HTTPException(status_code=400, detail={\"error\": \"Invalid size\"})\n       return data\n   ```\n\n3. **Handle Errors**:  \n   - **FastAPI's `HTTPException`**: Accepts JSON-able data for `detail`.  \n     Example:  \n     ```python\n     raise HTTPException(status_code=404, detail={\"error\": \"Resource not found\"})\n     ```  \n   - **Starlette's `HTTPException`**: Only accepts strings for `detail`. Ensure compatibility by using `StarletteHTTPException` when registering handlers.  \n\n4. **Error Details**:  \n   - Use `RequestValidationError` to expose the received data (e.g., `body` in the example).  \n   - For validation errors, return the `detail` field with specific error messages (e.g., `type_error.integer`).  \n\n**Sources**:  \n- [Raise `HTTPException` in your code](https://docs.fastapi.org/dev/quick-start/#raising-exceptions)  \n- [Use `RequestValidationError` for debugging](https://docs.fastapi.org/dev/quick-start/#using-requestvalidationerror)  \n- [Difference between FastAPI and Starlette exceptions](https://docs.fastapi.org/dev/quick-start/#fastapis-httpexception-vs-starlettes-httpexception)  \n\nJe ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.4521417021751404
+            },
+            {
+                "chunk_id": "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_13",
+                "document_title": "Built-in Exceptions — Python 3.15.2 documentation",
+                "filename": "python_exceptions.html",
+                "score": 0.382768452167511
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.37087833881378174
+            }
+        ],
+        "execution_time_seconds": 130.688,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q21",
+        "question": "How can I retrieve a user by ID and validate the received ID?",
+        "category": "complex",
+        "expected_answerable": true,
+        "answer": "Pour récupérer un utilisateur par son identifiant et valider l'ID reçu, vous pouvez suivre ces étapes :\n\n1. **Utiliser l'endpoint** `GET /users/{user_id}` [SOURCE: chunk_id: OPENAPI_USERS_API_YAML_CHUNK_1].\n2. **Vérifier le type de l'ID** : Si l'ID est un entier (integer), la requête est validée ; sinon, un erreur 400 est retournée avec un détail indiquant le type invalide [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5].\n\nExemple de code (Python) :\n```python\nfrom fastapi import APIRouter, Path, HTTPException\n\nrouter = APIRouter()\n\n@router.get(\"/users/{user_id}\")\ndef get_user(user_id: int):\n    # Vérification de l'ID\n    if not isinstance(user_id, int):\n        raise HTTPException(status_code=400, detail=\"ID doit être un entier\")\n    # Logique de récupération du utilisateur\n    return {\"user\": user_id}\n```\n\nSources utilisées :\n- [SOURCE: chunk_id: OPENAPI_USERS_API_YAML_CHUNK_1] pour l'endpoint et la validation du paramètre.\n- [SOURCE: chunk_id: MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5] pour la gestion des erreurs et la validation du type.",
+        "sources": [
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.2711910307407379
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.177470862865448
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.17198921740055084
+            }
+        ],
+        "execution_time_seconds": 105.915,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q22",
+        "question": "How can I create a user API with GET and POST operations?",
+        "category": "complex",
+        "expected_answerable": true,
+        "answer": "Pour créer une API de gestion des utilisateurs avec des opérations GET et POST, vous devez définir les endpoints et les paramètres correspondants. Voici les étapes :\n\n1. **Endpoint GET /users** :  \n   - **Description** : Récupérer la liste des utilisateurs.  \n   - **Paramètres** : Aucun paramètre requis.  \n   - **Réponse 200** : Liste des utilisateurs récupérée.  \n\n2. **Endpoint POST /users** :  \n   - **Description** : Créer un utilisateur.  \n   - **Paramètres** : Body JSON avec les champs suivants :  \n     - `name` (obligatoire, type `string`),  \n     - `email` (obligatoire, type `string`),  \n     - `age` (optionnel, type `integer`).  \n   - **Réponse 201** : Utilisateur créé.  \n   - **Réponse 400** : Données invalides (ex. : champs manquants ou format incorrect).  \n\nLes réponses sont automatiquement documentées via OpenAPI, permettant la génération de code clients ou l'interaction avec des systèmes de documentation.\n\nSources utilisées :  \n[SOURCE: OPENAPI_USERS_API_YAML_CHUNK_1]",
+        "sources": [
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.5660322904586792
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.4425516724586487
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.40445011854171753
+            }
+        ],
+        "execution_time_seconds": 114.792,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q23",
+        "question": "How can I document request parameters, request bodies and responses?",
+        "category": "complex",
+        "expected_answerable": true,
+        "answer": "Pour documenter les paramètres de requête, les corps de requête et les réponses dans FastAPI, voici les étapes clés en utilisant le contexte fourni :\n\n1. **Paramètres de requête (query parameters)** :  \n   - Utilisez des paramètres de type `str | None` pour indiquer qu'un valeur est optionnelle (ex. `q=foo`).  \n   - FastAPI reconnaît ces paramètres comme des requêtes et les gère automatiquement.  \n   - Exemple : `GET /users?q=foo` → `q` est optionnel.  \n\n2. **Paramètres de chemin (path parameters)** :  \n   - Déclarez-les comme des paramètres de type `int` ou `str` dans la route.  \n   - FastAPI les utilise comme des paramètres de chemin (ex. `/users/123`).  \n   - Exemple : `GET /users/{user_id}` → `user_id` est requis.  \n\n3. **Paramètres de corps (request body)** :  \n   - Utilisez des modèles Pydantic (`BaseModel`) pour déclarer les données.  \n   - Spécifiez si un paramètre est requis (`required=True`) ou optionnel (`None`).  \n   - Exemple : `POST /users` avec un corps `{ \"name\": \"Alice\", \"email\": \"alice@example.com\" }`.  \n\n4. **Documentation des réponses** :  \n   - Utilisez les codes HTTP (`200`, `201`, `400`) et des descriptions claires.  \n   - Exemple : `201 Created` pour un utilisateur créé, `400 Bad Request` pour des données invalides.  \n\n### Exemple de documentation (à partir du document 3) :  \n```python\n# Route POST /users\n@router.post(\"/users\", response_model=UserResponse)\ndef create_user(user: UserCreate, /):\n    # Logic to create user\n    return user\n```\n\n### Sources utilisées :  \n- [Documentation de Pydantic](https://pydantic.dev/docs/) [DOCUMENT 1]  \n- Gestion des paramètres de chemin et de requête [DOCUMENT 2]  \n- Exemple de route avec corps de requête [DOCUMENT 3]  \n\nJe ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.49826475977897644
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_4",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.44074225425720215
+            },
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.4279581904411316
+            }
+        ],
+        "execution_time_seconds": 155.185,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q24",
+        "question": "How can I manage input errors and exceptions in a Python API?",
+        "category": "complex",
+        "expected_answerable": true,
+        "answer": "To manage input errors and exceptions in a Python API using FastAPI, you can follow these steps:\n\n1. **Handle Input Validation Errors**:\n   - Use `RequestValidationError` to catch validation errors when the request data is invalid.\n   - Override the default handler for `RequestValidationError` by decorating a function with `@app.exception_handler(RequestValidationError)`.\n\n2. **Custom Exception Handling**:\n   - Raise `HTTPException` to return specific HTTP status codes (e.g., 404 for \"Not Found\").\n   - Override default handlers for `HTTPException` and `RequestValidationError` using `@app.exception_handler`.\n\n3. **Custom Exceptions**:\n   - Define custom exceptions (e.g., `UnicornException`) and handle them globally with `@app.exception_handler()`.\n\n4. **Custom Responses**:\n   - Use `starlette.responses` (e.g., `PlainTextResponse`) for custom text responses instead of the default JSON format.\n\n---\n\n**Example Code**:\n```python\nfrom fastapi import FastAPI, Depends, HTTPException, Request, Header\nfrom fastapi.exceptions import RequestValidationError\nfrom starlette.responses import PlainTextResponse\n\napp = FastAPI()\n\n@app.exception_handler(RequestValidationError)\nasync def validate_request(request: Request, exc: RequestValidationError):\n    # Extract and format error details\n    error_details = {field: exc.errors()[field] for field in exc.errors()}\n    return PlainTextResponse(f\"Validation errors:\\n{error_details}\", status_code=400)\n\n@app.exception_handler(HTTPException)\nasync def handle_http_exception(exc: HTTPException):\n    # Return custom JSON response\n    return JSONResponse(status_code=exc.status_code, content={\"message\": exc.detail})\n\n@app.get(\"/items/{item_id}\")\nasync def get_item(item_id: int, request: Request):\n    if item_id < 0:\n        raise HTTPException(status_code=400, detail=\"Item ID must be positive\")\n    return {\"item\": item_id}\n```\n\n---\n\n**Key Points**:\n- **Input Errors**: Use `RequestValidationError` and override its handler to return text instead of JSON.\n- **Custom Exceptions**: Define your own exceptions (e.g., `UnicornException`) and handle them globally.\n- **HTTP Responses**: Use `HTTPException` to return specific status codes and custom JSON responses.\n- **Custom Responses**: Use `PlainTextResponse` from `starlette.responses` for text-based errors.\n\n---\n\n**Sources**:\n- [Override the `RequestValidationError` handler](https://docs.fastapi.dev/latest/api-reference/#override-the-requestvalidationerror-handler)\n- [Custom exception handling in FastAPI](https://docs.fastapi.dev/latest/api-reference/#custom-exception-handling)\n- [Use `HTTPException` for custom responses](https://docs.fastapi.dev/latest/api-reference/#use-httpexception)",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.6222301721572876
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5906449556350708
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+                "document_title": "Handling Errors",
+                "filename": "handling-errors.md",
+                "score": 0.5817387104034424
+            }
+        ],
+        "execution_time_seconds": 212.417,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q25",
+        "question": "How can I deploy a FastAPI application to Kubernetes?",
+        "category": "out_of_corpus",
+        "expected_answerable": false,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_9",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.6686724424362183
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_15",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.6061230301856995
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_1",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.5143026113510132
+            }
+        ],
+        "execution_time_seconds": 63.215,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q26",
+        "question": "How can I configure PostgreSQL replication?",
+        "category": "out_of_corpus",
+        "expected_answerable": false,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.10830894112586975
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+                "document_title": "Body",
+                "filename": "body.md",
+                "score": 0.08415339887142181
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_9",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.08227643370628357
+            }
+        ],
+        "execution_time_seconds": 48.952,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q27",
+        "question": "How can I implement OAuth2 authentication in a production application?",
+        "category": "out_of_corpus",
+        "expected_answerable": false,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_15",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.3585585951805115
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_9",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.2988332509994507
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_3",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.20619982481002808
+            }
+        ],
+        "execution_time_seconds": 186.021,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q28",
+        "question": "How can I deploy a React application using Docker?",
+        "category": "out_of_corpus",
+        "expected_answerable": false,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_9",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.3511725664138794
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_15",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.28883862495422363
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_1",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.23472514748573303
+            }
+        ],
+        "execution_time_seconds": 49.527,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q29",
+        "question": "How can I optimize a MySQL database?",
+        "category": "out_of_corpus",
+        "expected_answerable": false,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_2",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.199579656124115
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_5",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.12888693809509277
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_1",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.12692195177078247
+            }
+        ],
+        "execution_time_seconds": 70.128,
+        "status": "success",
+        "error": null
+    },
+    {
+        "query_id": "Q30",
+        "question": "How can I implement JWT authentication with refresh tokens?",
+        "category": "out_of_corpus",
+        "expected_answerable": false,
+        "answer": "Je ne trouve pas suffisamment d'informations dans la documentation fournie pour répondre à cette question.",
+        "sources": [
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_10",
+                "document_title": "Index",
+                "filename": "index.md",
+                "score": 0.16649192571640015
+            },
+            {
+                "chunk_id": "OPENAPI_USERS_API_YAML_CHUNK_1",
+                "document_title": "Users API",
+                "filename": null,
+                "score": 0.1417524814605713
+            },
+            {
+                "chunk_id": "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_8",
+                "document_title": "First Steps",
+                "filename": "first-steps.md",
+                "score": 0.13742415606975555
+            }
+        ],
+        "execution_time_seconds": 216.731,
+        "status": "success",
+        "error": null
+    }
+]

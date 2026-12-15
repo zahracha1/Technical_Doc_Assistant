@@ -1,0 +1,453 @@
+
+{
+  "dataset_name": "Technical Documentation RAG Reference Answers",
+  "version": "1.0",
+  "description": "Reference answers for evaluating the correctness and faithfulness of the RAG system.",
+  "answers": [
+    {
+      "query_id": "Q01",
+      "reference_answer": "In FastAPI, path parameters are declared using curly braces in the endpoint path, such as /items/{item_id}. The parameter name must match an argument in the endpoint function. You can use Python type annotations, such as int, to specify the expected type. FastAPI automatically converts and validates the received value and returns a validation error if the value does not match the declared type.",
+      "supporting_chunk_ids": [
+        "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+        "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2"
+      ],
+      "key_points": [
+        "Use curly braces in the endpoint path to declare a path parameter.",
+        "The path parameter name must match a function argument.",
+        "Use Python type annotations to declare the expected type.",
+        "FastAPI automatically converts and validates the received value."
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "reference_answer": "In FastAPI, query parameters are declared by adding function parameters that are not part of the endpoint path. FastAPI automatically interprets them as query parameters. They are provided in the URL after the ? character and separated by &. Python type annotations, such as int or bool, allow FastAPI to convert and validate the received values. You can define default values to make parameters optional, use None for an optional parameter without a specific default, or omit the default value to make a parameter required.",
+      "supporting_chunk_ids": [
+        "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+        "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+        "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3"
+      ],
+      "key_points": [
+        "Function parameters that are not part of the endpoint path are interpreted as query parameters.",
+        "Query parameters are provided after ? in the URL.",
+        "Multiple query parameters are separated by &.",
+        "Python type annotations enable conversion and validation.",
+        "Default values make query parameters optional.",
+        "None can be used for an optional parameter without a specific default.",
+        "A parameter without a default value is required."
+      ]
+    },
+
+{
+  "query_id": "Q03",
+  "reference_answer": "In FastAPI, a request body is declared using a Pydantic model that inherits from BaseModel. First, define a class containing the expected attributes with standard Python type annotations, such as str, int, or float. Then, declare a parameter of that model type in the endpoint function. FastAPI automatically reads the request body as JSON, converts the values to the declared types, and validates the data. If the data is invalid, FastAPI returns a validation error. Attributes with default values are optional, and the model is included in the automatically generated OpenAPI documentation.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_11"
+  ],
+  "key_points": [
+    "Use a Pydantic model inheriting from BaseModel",
+    "Define model attributes with Python type annotations",
+    "Declare the model as an endpoint function parameter",
+    "FastAPI reads the request body as JSON",
+    "FastAPI converts and validates the received data",
+    "Default values make model attributes optional",
+    "OpenAPI documentation is generated automatically"
+  ]
+},
+{
+  "query_id": "Q04",
+  "reference_answer": "FastAPI handles errors using HTTP exceptions and exception handlers. To return an HTTP error, you can raise an HTTPException with a status code, such as 404, and a detail value describing the error. FastAPI automatically converts the detail into a JSON response. It also provides default exception handlers for HTTP errors and invalid request data. Validation errors are represented by RequestValidationError. Developers can customize error handling globally using @app.exception_handler() and can override the default handlers when necessary.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4"
+  ],
+  "key_points": [
+    "Use HTTPException to return HTTP errors",
+    "Raise exceptions using raise",
+    "Specify an HTTP status code such as 404",
+    "Use detail to describe the error",
+    "FastAPI returns errors as JSON",
+    "Default handlers process HTTP and validation errors",
+    "RequestValidationError represents invalid request data",
+    "Custom handlers can be registered with @app.exception_handler()"
+  ]
+},
+{
+  "query_id": "Q05",
+  "reference_answer": "Python exceptions are handled using a try statement with an except clause that specifies the exception class to catch. An except clause also handles exceptions derived from the specified class. Exception classes are organized in an inheritance hierarchy, and user-defined exceptions should generally inherit from Exception rather than directly from BaseException.",
+  "supporting_chunk_ids": [
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3"
+  ],
+  "key_points": [
+    "Use try and except clauses to handle exceptions",
+    "An except clause can catch the specified exception class and its subclasses",
+    "Python exceptions follow an inheritance hierarchy",
+    "User-defined exceptions should generally inherit from Exception"
+  ]
+},
+{
+  "query_id": "Q06",
+  "reference_answer": "Python provides many built-in exceptions organized in an inheritance hierarchy. BaseException is the root class, and Exception is the base class for most built-in exceptions that represent ordinary errors. Examples include TypeError for operations involving an inappropriate type, ValueError for an inappropriate value, IndexError for an invalid sequence index, KeyError for a missing dictionary key, NameError for an undefined name, ImportError for import problems, and ZeroDivisionError for division by zero. Other categories include arithmetic, operating-system, syntax, runtime, and Unicode-related exceptions.",
+  "supporting_chunk_ids": [
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_5",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_6",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_9",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_12",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_13",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_14",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_20"
+  ],
+  "key_points": [
+    "Built-in exceptions are organized in an inheritance hierarchy",
+    "BaseException is the root class",
+    "Exception is the base class for most ordinary built-in errors",
+    "TypeError concerns an inappropriate type",
+    "ValueError concerns an inappropriate value",
+    "IndexError concerns an invalid sequence index",
+    "KeyError concerns a missing mapping key",
+    "Other categories include arithmetic, operating-system, syntax, runtime, and Unicode exceptions"
+  ]
+},
+
+{
+  "query_id": "Q07",
+  "reference_answer": "In FastAPI, you can pass a value directly through the URL using a path parameter. Declare it in the endpoint path using curly braces, for example /items/{item_id}. FastAPI passes the value to the corresponding function argument. You can use a Python type annotation such as int to automatically convert and validate the value.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2"
+  ],
+  "key_points": [
+    "Declare the parameter in the URL path using curly braces",
+    "The parameter name corresponds to a function argument",
+    "FastAPI passes the URL value to the function",
+    "Python type annotations enable automatic conversion and validation"
+  ]
+},
+{
+  "query_id": "Q08",
+  "reference_answer": "In FastAPI, you can send additional information to an API through query parameters. These parameters are added to the URL after a question mark (?) as key-value pairs, and multiple parameters are separated by an ampersand (&). FastAPI automatically recognizes function parameters that are not part of the URL path as query parameters. Python type annotations allow FastAPI to convert and validate their values. Query parameters can be optional by assigning a default value such as None, or they can have predefined default values.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3"
+  ],
+  "key_points": [
+    "Use query parameters to send additional information through the URL",
+    "Query parameters are placed after the question mark (?)",
+    "Multiple query parameters are separated by ampersands (&)",
+    "Parameters not included in the endpoint path are automatically interpreted as query parameters",
+    "Python type annotations enable automatic conversion and validation",
+    "Query parameters can be optional or have default values"
+  ]
+},
+{
+  "query_id": "Q09",
+  "reference_answer": "An API built with FastAPI can receive structured data from a client through the request body. The client typically sends this data as JSON using an HTTP method such as POST, PUT, or PATCH. To define the expected structure, create a Pydantic model by inheriting from BaseModel and declaring its attributes with standard Python types. Then declare the model as a parameter in the endpoint function. FastAPI automatically reads the JSON request body, converts values to the appropriate types, validates the data, and provides the resulting model instance to the function. Invalid data produces a validation error.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_4",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_11"
+  ],
+  "key_points": [
+    "The client sends structured data through the request body",
+    "The request body commonly contains JSON data",
+    "Pydantic models inherit from BaseModel",
+    "Model attributes are declared using standard Python types",
+    "The model is declared as a parameter in the endpoint function",
+    "FastAPI automatically reads, converts, and validates the request data",
+    "Invalid data produces a validation error"
+  ]
+},
+{
+  "query_id": "Q10",
+  "reference_answer": "In FastAPI, an application can return an HTTP error by raising an HTTPException. Import HTTPException from fastapi, then use raise HTTPException(status_code=..., detail=...) when an error occurs. The status_code specifies the HTTP error code, such as 404 when a requested resource does not exist, and detail contains the error message returned to the client as JSON. You can also define custom exception handlers with @app.exception_handler() to handle specific exceptions globally or customize error responses.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3"
+  ],
+  "key_points": [
+    "Import HTTPException from fastapi",
+    "Use raise to trigger an HTTPException",
+    "Specify an appropriate HTTP status code",
+    "Use the detail parameter to provide an error message",
+    "FastAPI automatically returns the error response to the client as JSON",
+    "Custom exception handlers can handle specific exceptions globally"
+  ]
+},
+{
+  "query_id": "Q11",
+  "reference_answer": "When Python encounters an exceptional situation, it raises an exception object. This interrupts the normal flow of execution, and the exception propagates until a compatible exception handler catches it. If the exception is not handled, the interpreter can terminate the program and display a traceback containing information about the error. Exceptions are organized in a class hierarchy: all built-in exceptions derive from BaseException, while Exception is the base class for most ordinary errors. A try/except statement can be used to catch exceptions of a specified type.",
+  "supporting_chunk_ids": [
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_2",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_3",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_12"
+  ],
+  "key_points": [
+    "Python raises an exception when an exceptional situation occurs",
+    "An exception interrupts the normal flow of execution",
+    "An exception propagates until a compatible handler catches it",
+    "An unhandled exception can terminate the program",
+    "A traceback provides information about the error",
+    "All built-in exceptions derive from BaseException",
+    "Exception is the base class for most ordinary errors",
+    "A try/except statement can catch specified exception types"
+  ]
+},
+{
+  "query_id": "Q12",
+  "reference_answer": "In FastAPI, incoming values can be validated by declaring Python type annotations directly in the endpoint function parameters. FastAPI automatically identifies whether a value comes from the URL path, query parameters, or the request body. It converts incoming values to the expected types and validates them. For structured request body data, a Pydantic model can be used to define the expected fields and their types. If a value is invalid, FastAPI returns a clear validation error indicating where the problem occurred.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_12",
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_4",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1"
+  ],
+  "key_points": [
+    "Declare Python type annotations in endpoint function parameters",
+    "FastAPI identifies path, query, and request body parameters automatically",
+    "FastAPI converts incoming values to the expected Python types",
+    "FastAPI validates incoming values",
+    "Pydantic models define the structure and types of request body data",
+    "Invalid values produce clear validation errors",
+    "Validation errors indicate where the invalid data was found"
+  ]
+},
+{
+  "query_id": "Q13",
+  "reference_answer": "In FastAPI, you can create an endpoint that receives a user ID by declaring a path parameter in the URL using curly braces, for example /users/{user_id}. Then, declare a function argument with the same name, such as user_id: int. FastAPI passes the value from the URL to that argument and automatically converts and validates it according to the declared type. For example, GET /users/5 provides the integer value 5 to the endpoint.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_9",
+    "OPENAPI_USERS_API_YAML_CHUNK_1"
+  ],
+  "key_points": [
+    "Declare the user ID in the URL using curly braces",
+    "Use a path such as /users/{user_id}",
+    "Declare a function argument with the same name as the path parameter",
+    "Use a type annotation such as int when an integer ID is expected",
+    "FastAPI passes the URL value to the function and converts and validates it"
+  ]
+},
+{
+  "query_id": "Q14",
+  "reference_answer": "In FastAPI, you can declare an optional query parameter by assigning it a default value of None in the endpoint function signature. For example, q: str | None = None defines an optional string query parameter. FastAPI recognizes it as a query parameter because it is not part of the URL path. If the client does not provide it, the function receives None. You can also assign another default value if you want the parameter to use that value when omitted.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_3"
+  ],
+  "key_points": [
+    "Declare the query parameter in the endpoint function signature",
+    "Assign None as its default value to make it optional",
+    "Use a type annotation such as str | None",
+    "FastAPI recognizes parameters that are not in the path as query parameters",
+    "If the client omits the parameter, its value is None",
+    "A different default value can also be used"
+  ]
+},
+{
+  "query_id": "Q15",
+  "reference_answer": "In FastAPI, you can create a POST endpoint that accepts user information by defining a Pydantic model that inherits from BaseModel. Declare the user's fields as model attributes with appropriate Python types, such as name: str, email: str, and age: int. Then declare the model as a parameter in the endpoint function. FastAPI reads the request body as JSON, converts the values to the declared types, and validates the data. Fields without default values are required, while fields with default values can be optional. The endpoint can then use the validated model instance.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "OPENAPI_USERS_API_YAML_CHUNK_1"
+  ],
+  "key_points": [
+    "Create a POST endpoint",
+    "Receive user information through the request body",
+    "Define a Pydantic model that inherits from BaseModel",
+    "Declare user fields with Python types",
+    "Use the model as a parameter in the endpoint function",
+    "FastAPI reads the JSON body, converts values, and validates the data",
+    "Fields without default values are required"
+  ]
+},
+{
+  "query_id": "Q16",
+  "reference_answer": "In FastAPI, you can customize error responses by defining a custom exception handler with the @app.exception_handler() decorator. The handler receives the request and the exception, and can return a response with a custom status code and content, such as a JSON response or plain text. You can also override the default handlers for HTTPException and RequestValidationError to customize how HTTP errors and invalid request data are returned to clients.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2"
+  ],
+  "key_points": [
+    "Define a custom exception handler",
+    "Use the @app.exception_handler() decorator",
+    "The handler receives the request and the exception",
+    "Return a customized response with a chosen status code and content",
+    "Override the HTTPException handler to customize HTTP error responses",
+    "Override the RequestValidationError handler to customize validation error responses"
+  ]
+},
+{
+  "query_id": "Q17",
+  "reference_answer": "In Python, you handle exceptions by placing the code that may raise an exception inside a try block and adding an except clause to catch a specific exception type. For example, except ValueError catches a ValueError and allows the program to execute a handler instead of letting that exception propagate. An except clause also handles exceptions derived from the specified exception class. You can use different except clauses to handle different exception types.",
+  "supporting_chunk_ids": [
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_1",
+    "HTML_PYTHON_EXCEPTIONS_HTML_CHUNK_4"
+  ],
+  "key_points": [
+    "Place potentially failing code inside a try block",
+    "Use an except clause to catch an exception",
+    "Specify the exception class to catch",
+    "The handler executes when a matching exception occurs",
+    "An except clause also catches subclasses of the specified exception"
+  ]
+},
+{
+  "query_id": "Q18",
+  "reference_answer": "OpenAPI provides a standard schema for describing an API and its endpoints. The schema can describe paths, HTTP operations, parameters, request bodies, response status codes, and data structures using JSON Schema. In FastAPI, the OpenAPI schema is generated automatically and can be viewed at /openapi.json. It also powers the interactive API documentation interfaces, such as Swagger UI and ReDoc, and can be used by tools that generate client code.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+    "OPENAPI_USERS_API_YAML_CHUNK_1",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_2"
+  ],
+  "key_points": [
+    "OpenAPI is a standard schema for describing an API",
+    "It describes endpoint paths and HTTP operations",
+    "It can describe parameters, request bodies, and responses",
+    "JSON Schema describes the structure of request and response data",
+    "FastAPI automatically generates an OpenAPI schema",
+    "The schema is accessible at /openapi.json",
+    "OpenAPI powers documentation interfaces such as Swagger UI and ReDoc",
+    "It can be used to generate client code"
+  ]
+},
+{
+  "query_id": "Q19",
+  "reference_answer": "Path parameters and query parameters are two ways to pass values to a FastAPI endpoint through a URL. Path parameters are included directly in the URL path, using curly braces in the endpoint declaration, such as /items/{item_id}. They are used to identify a specific resource or location. Query parameters are added after the ? character as key-value pairs, such as /items/?skip=0&limit=10, and multiple parameters are separated by &. In FastAPI, a function parameter whose name appears in the endpoint path is interpreted as a path parameter, while other singular parameters are interpreted as query parameters. Both types support Python type annotations, automatic conversion, and validation. Unlike path parameters, query parameters can have default values and can be optional.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_QUERY-PARAMS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_4",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_10"
+  ],
+  "key_points": [
+    "Path parameters are included directly in the URL path",
+    "Path parameters are declared using curly braces",
+    "Query parameters appear after ? in the URL",
+    "Multiple query parameters are separated by &",
+    "FastAPI identifies parameters according to their declaration in the endpoint path and function",
+    "Both parameter types support type conversion and validation",
+    "Query parameters can be optional or have default values"
+  ]
+},
+{
+  "query_id": "Q20",
+  "reference_answer": "In FastAPI, an endpoint is defined using a path operation decorator such as @app.get(), @app.post(), or @app.put(), followed by a Python function that handles the request. To receive structured data from a client, create a Pydantic model by inheriting from BaseModel, declare its attributes with Python types, and use the model as a parameter in the endpoint function. FastAPI automatically reads the request body as JSON, converts the values to the expected types, and validates the data. If the request contains invalid data, FastAPI returns a validation error. To handle application errors, import and raise HTTPException with an appropriate HTTP status code and a detail message, for example a 404 error when a requested item does not exist. Custom exception handlers can also be registered with @app.exception_handler() to customize how specific exceptions are handled.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_7",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3"
+  ],
+  "key_points": [
+    "An endpoint is defined using a FastAPI path operation decorator",
+    "The decorator specifies the HTTP method and endpoint path",
+    "Structured data is received through the request body",
+    "Pydantic models inherit from BaseModel",
+    "Model attributes use standard Python types",
+    "The Pydantic model is declared as an endpoint function parameter",
+    "FastAPI automatically reads, converts, and validates JSON request data",
+    "Invalid request data produces a validation error",
+    "HTTPException is raised to return an HTTP error response",
+    "The status code and detail message describe the error",
+    "Custom exception handlers can be registered using @app.exception_handler()"
+  ]
+},{
+  "query_id": "Q21",
+  "reference_answer": "In FastAPI, a user can be retrieved by ID using a GET endpoint with a path parameter, for example /users/{user_id}. The user_id parameter is declared in the endpoint function with a Python type annotation such as int. FastAPI automatically passes the value from the URL to the corresponding function argument, converts it to an integer, and validates it. If the received value cannot be converted to an integer, FastAPI returns a clear validation error indicating that the path parameter is invalid. The API can return a 200 response when the user is found or a 404 response when the user does not exist.",
+  "supporting_chunk_ids": [
+    "OPENAPI_USERS_API_YAML_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13"
+  ],
+  "key_points": [
+    "Use a GET endpoint to retrieve a user",
+    "Declare a path parameter such as /users/{user_id}",
+    "Declare user_id with the int type",
+    "FastAPI automatically converts and validates the received value",
+    "An invalid value triggers a validation error",
+    "A 200 response indicates that the user was found",
+    "A 404 response indicates that the user was not found"
+  ]
+},
+{
+  "query_id": "Q22",
+  "reference_answer": "In FastAPI, a user API can be created by defining path operation functions with HTTP method decorators. Use @app.get(\"/users\") to retrieve the list of users and @app.post(\"/users\") to create a new user. The POST endpoint can receive structured JSON data through the request body. Define a Pydantic model by inheriting from BaseModel and declaring the user attributes with their Python types, such as name, email, and age. Then declare this model as a parameter of the endpoint function. FastAPI automatically reads and validates the request body. The API can return a 200 response for retrieving users, a 201 response when a user is created, and a 400 response when the submitted data is invalid.",
+  "supporting_chunk_ids": [
+    "OPENAPI_USERS_API_YAML_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_7",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2"
+  ],
+  "key_points": [
+    "Define @app.get(\"/users\") to retrieve users",
+    "Define @app.post(\"/users\") to create a user",
+    "Receive creation data in the request body",
+    "Define a Pydantic model inheriting from BaseModel",
+    "Declare model attributes using Python types",
+    "FastAPI automatically reads and validates JSON data",
+    "Use response codes 200, 201, and 400 according to the result"
+  ]
+},{
+  "query_id": "Q23",
+  "reference_answer": "In FastAPI, request parameters, request bodies, and responses are documented through the OpenAPI schema, which FastAPI generates automatically from the endpoint definitions and Python type declarations. Path and query parameters are declared as function parameters with standard Python types, allowing FastAPI to document their expected types and validation rules. Request bodies can be described using Pydantic models that define the expected fields, their types, and whether they are required or optional. These models are included in the generated JSON Schema and OpenAPI documentation. Response documentation includes the HTTP status codes and descriptions associated with each endpoint. The generated OpenAPI schema is used to provide interactive documentation through Swagger UI at /docs and ReDoc at /redoc, and it can also be accessed directly through /openapi.json.",
+  "supporting_chunk_ids": [
+    "OPENAPI_USERS_API_YAML_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_FIRST-STEPS_MD_CHUNK_4",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_12",
+    "MARKDOWN_FASTAPI_INDEX_MD_CHUNK_13",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_4"
+  ],
+  "key_points": [
+    "FastAPI automatically generates an OpenAPI schema",
+    "Path and query parameters are declared using function parameters and Python types",
+    "Pydantic models describe request body structure",
+    "Types and required or optional fields are documented",
+    "Responses can be associated with HTTP status codes and descriptions",
+    "Swagger UI and ReDoc provide interactive documentation",
+    "The OpenAPI schema is accessible through /openapi.json"
+  ]
+},
+{
+  "query_id": "Q24",
+  "reference_answer": "In a FastAPI application, input errors and exceptions can be managed using automatic data validation, HTTPException, and custom exception handlers. FastAPI validates incoming path parameters, query parameters, and request bodies using Python type annotations and Pydantic models. When the received data is invalid, FastAPI raises a RequestValidationError and returns a response describing the location and nature of the validation error. For application-level errors, HTTPException can be raised with an appropriate HTTP status code and a detail message, such as a 404 error when a requested resource does not exist. Custom exception handlers can also be registered using @app.exception_handler() to handle specific exceptions globally or override the default validation and HTTP exception handlers. When customizing error responses, developers should avoid exposing sensitive internal system information to clients.",
+  "supporting_chunk_ids": [
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_1",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_3",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_4",
+    "MARKDOWN_FASTAPI_TUTORIAL_HANDLING-ERRORS_MD_CHUNK_5",
+    "MARKDOWN_FASTAPI_TUTORIAL_BODY_MD_CHUNK_2",
+    "MARKDOWN_FASTAPI_TUTORIAL_PATH-PARAMS_MD_CHUNK_2"
+  ],
+  "key_points": [
+    "FastAPI automatically validates incoming parameters and request bodies",
+    "Python type annotations and Pydantic models define expected data types",
+    "Invalid data triggers a RequestValidationError",
+    "Validation errors describe the location and nature of the problem",
+    "HTTPException is used to return HTTP errors",
+    "status_code and detail define the HTTP error code and message",
+    "Custom handlers can be registered with @app.exception_handler()",
+    "Sensitive internal system information should not be exposed to clients"
+  ]
+}
+]
+}

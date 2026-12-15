@@ -1,0 +1,13 @@
+Question,Moteur,Precision@3,RR,Temps (ms)
+How can I declare a path parameter in FastAPI?,BM25,0.3333333333333333,0.5,0.6688000867143273
+How can I declare a path parameter in FastAPI?,Semantic,0.0,0.0,18.917700042948127
+How are errors handled in FastAPI?,BM25,0.0,0.0,0.786700053140521
+How are errors handled in FastAPI?,Semantic,0.6666666666666666,1.0,16.468099900521338
+How can I define query parameters?,BM25,1.0,1.0,0.35630003549158573
+How can I define query parameters?,Semantic,1.0,1.0,14.08430002629757
+How do I create a request body?,BM25,0.6666666666666666,1.0,0.3117999294772744
+How do I create a request body?,Semantic,0.3333333333333333,1.0,15.87860006839037
+What is a Python exception?,BM25,0.6666666666666666,0.5,0.37050002720206976
+What is a Python exception?,Semantic,1.0,1.0,17.623999970965087
+How can I manage exceptions in my application?,BM25,0.3333333333333333,0.3333333333333333,0.4795999266207218
+How can I manage exceptions in my application?,Semantic,1.0,1.0,14.36140004079789
