@@ -1,0 +1,4 @@
+variant,mean_duration_s,mean_tokens,mean_llm_calls,mean_relevance,mean_groundedness
+agentic_doc_only,605.0159990800009,9650.5,7.4,2.0,1.8
+agentic_full,818.3243150100003,11596.5,8.7,2.7,2.6
+classic,174.12904274444526,3598.3333333333335,1.0,2.4444444444444446,2.111111111111111

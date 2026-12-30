@@ -1,9 +1,3 @@
-"""
-hybrid_retriever.py — Hybrid Retriever avec fusion pondérée
-Supporte deux modes :
-  - RRF (Reciprocal Rank Fusion) pondéré
-  - Score linéaire normalisé (alpha * semantic + (1-alpha) * bm25)
-"""
 from src.retrieval.bm25_retriever import BM25Retriever
 from src.retrieval.semantic_retriever import SemanticRetriever
 import numpy as np

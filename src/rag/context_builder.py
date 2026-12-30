@@ -12,7 +12,7 @@ def build_context(results):
         str: Contexte documentaire formaté.
     """
 
-    # Vérifier si le retriever a retourné des résultats
+    
     if not results:
         return "Aucun document pertinent n'a été retrouvé."
 

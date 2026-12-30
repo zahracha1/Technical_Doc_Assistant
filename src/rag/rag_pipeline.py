@@ -34,6 +34,16 @@ class RAGPipeline:
 
         self.retriever = retriever
 
+        # Instrumentation Étape 8 (analyse comparative) : stats du dernier
+        # appel LLM (nombre d'appels, tokens entrée/sortie), lues directement
+        # dans la réponse JSON d'Ollama (prompt_eval_count / eval_count).
+        self.last_call_stats = {
+            "llm_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+        }
+
     # ── Étape 1 : retrieval ─────────────────────────────────
     def retrieve(self, question, top_k=None):
         return self.retriever.search(question, top_k=top_k or self.top_k)
@@ -59,8 +69,18 @@ class RAGPipeline:
             timeout=self.request_timeout,
         )
         response.raise_for_status()
+        response_json = response.json()
 
-        answer = response.json()["message"]["content"]
+        prompt_t = response_json.get("prompt_eval_count", 0) or 0
+        completion_t = response_json.get("eval_count", 0) or 0
+        self.last_call_stats = {
+            "llm_calls": 1,
+            "prompt_tokens": prompt_t,
+            "completion_tokens": completion_t,
+            "total_tokens": prompt_t + completion_t,
+        }
+
+        answer = response_json["message"]["content"]
 
         # Retire un éventuel bloc de raisonnement <think>...</think> de Qwen3
         return re.sub(r"<think>.*?</think>", "", answer, flags=re.DOTALL).strip()
@@ -79,17 +99,24 @@ class RAGPipeline:
 
     # ── Pipeline complet (utilisé par run_rag_evaluation.py) ─
     def ask(self, question, top_k=None):
+        import time
+
         if not question or not question.strip():
             raise ValueError("La question ne doit pas être vide.")
 
         question = question.strip()
 
+        t0 = time.perf_counter()
         results = self.retrieve(question, top_k)
-        _, messages = self.build_messages(question, results)
+        context, messages = self.build_messages(question, results)
         answer = self.generate(messages)
+        duration_s = time.perf_counter() - t0
 
         return {
             "question": question,
             "answer": answer,
             "sources": self.format_sources(results),
+            "context_text": context,
+            "duration_s": duration_s,
+            **self.last_call_stats,
         }

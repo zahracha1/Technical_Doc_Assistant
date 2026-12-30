@@ -1,6 +1,8 @@
-#  Technical Doc Assistant — Assistant documentaire RAG
+#  Technical Doc Assistant — RAG classique et RAG agentique
 
 Assistant de question-réponse fondé sur le **Retrieval-Augmented Generation (RAG)** : il répond en langage naturel à des questions sur de la documentation technique (**FastAPI**, **exceptions Python**, **OpenAPI**) en s'appuyant *uniquement* sur les passages retrouvés dans le corpus, et indique les sources utilisées.
+
+Le projet propose deux modes : un **RAG classique** (pipeline fixe) et un **RAG agentique** multi-agent (documents, SQL, Web).
 
 > Projet réalisé par **Zahra charana** 
 
@@ -30,7 +32,8 @@ Assistant de question-réponse fondé sur le **Retrieval-Augmented Generation (R
 - **Plusieurs méthodes de retrieval comparables** : sémantique (FAISS), BM25, TF-IDF, hybride (RRF pondéré), sémantique + cross-encoder.
 - **Règle d'abstention** : le prompt impose au LLM de répondre « Je ne trouve pas suffisamment d'informations dans la documentation fournie » lorsque le contexte ne permet pas de répondre.
 - **Banc d'évaluation reproductible** : 30 questions annotées, 2 160 jugements de pertinence, métriques MRR / P@k / nDCG@k / Recall@k, analyse d'erreurs.
-- **100 % local** : embeddings et LLM tournent sur la machine (Ollama), aucune clé API n'est nécessaire.
+- **RAG classique 100 % local** : embeddings et LLM tournent sur la machine (Ollama), sans clé API.
+- **RAG agentique** (LangGraph) : orchestrateur, agents documents / SQL / Web et relecteur. Seule la recherche Web demande une clé Tavily.
 
 ---
 
@@ -75,7 +78,28 @@ Assistant de question-réponse fondé sur le **Retrieval-Augmented Generation (R
 | Embeddings | `sentence-transformers/multi-qa-MiniLM-L6-cos-v1` (384 dim) | Entraîné sur des paires question -> passage, adapté au RAG ; même taille que `all-MiniLM-L6-v2` |
 | Vector store | FAISS `IndexFlatIP` | Recherche exacte, adaptée à un corpus de 72 vecteurs ; vecteurs normalisés -> produit scalaire = similarité cosinus |
 | LLM | Ollama · `qwen3:1.7b` | Local, gratuit, sans clé API, fonctionne hors ligne |
-| Interface | Streamlit | Prototypage rapide d'une interface de démonstration |
+| Interface | Streamlit | une interface de démonstration |
+
+---
+
+## 2 bis. Architecture agentique
+
+```
+Question -> filtre d'entrée -> Orchestrateur <-> doc_agent | sql_agent | web_agent
+                                    |
+                                 finish -> Synthèse -> Reviewer -> Réponse
+                                              ^___________|  (1 correction maximum)
+```
+
+| Composant | Fichier | Rôle |
+|---|---|---|
+| Graphe et état | `src/agentic/graph.py`, `state.py` | `StateGraph` LangGraph ; aucune mémoire entre deux questions |
+| Orchestrateur et synthèse | `agents/orchestrator.py` | Routage, reformulation, rédaction |
+| Agent documents | `agents/doc_agent.py`, `tools/doc_tool.py` | Recherche sémantique existante |
+| Agent SQL | `agents/sql_agent.py`, `tools/sql_tool.py` | Requêtes `SELECT` sur SQLite, en lecture seule |
+| Agent Web | `agents/web_agent.py`, `tools/web_tool.py` | Recherche Tavily |
+| Relecteur | `agents/reviewer_agent.py` | Vérifie la réponse avant envoi |
+| Garde-fous | `guardrails.py` | Filtre par mots-clés, gestion des erreurs |
 
 ---
 
@@ -83,25 +107,21 @@ Assistant de question-réponse fondé sur le **Retrieval-Augmented Generation (R
 
 ```
 technical-doc-assistant/
-├── app/
-│   └── app.py                       # Interface Streamlit
+├── app/app.py          # Interface Streamlit (RAG classique et agentique)
 ├── data/
-│   ├── raw/                         # Corpus source (md, html, yaml)
-│   ├── processed/                   # documents.json, chunks.json (générés)
-│   ├── evaluation/                  # questions, jugements de pertinence, réponses de référence
-│   └── source_catalog.csv           # Provenance des documents
+│   ├── raw/            # Corpus source
+│   ├── processed/      # documents.json, chunks.json
+│   ├── sql/            # technical_docs.db
+│   ├── evaluation/     # questions et jugements
+│   └── source_catalog.csv
 ├── src/
-│   ├── ingestion/                   # Loading + parsing (par format)
-│   ├── preprocessing/               # Nettoyage + chunking
-│   ├── retrieval/                   # semantic, bm25, tfidf, hybrid, cross_encoder_reranker, query_expander
-│   ├── rag/                         # context_builder, prompt_builder, rag_pipeline
-│   └── evaluation/                  # metrics, run_evaluation, validate_judgments
-├── results/                         # Sorties CSV / JSON / rapports d'analyse
-├── tune_alpha.py                    # Balayage du poids alpha du retriever hybride
-├── evaluate_all.py                  # Comparaison de plusieurs configurations de retrieval
-├── run_rag_evaluation.py            # Génération RAG sur les 30 questions
-├── error_analysis.py                # Rapport d'analyse d'erreurs
-├── analyze_*.py · inspect_*.py      # Scripts d'analyse et d'inspection
+│   ├── ingestion/  preprocessing/  retrieval/  rag/
+│   ├── agentic/        # graphe, agents, outils, garde-fous
+│   ├── sql_db/         # modèles et remplissage de la base
+│   └── evaluation/     # métriques, benchmark, juge, rapport
+├── tests/              # tests et scripts d'analyse
+├── results/            # résultats (agentic_vs_classic/)
+├── .env.example
 ├── requirements.txt
 └── README.md
 ```
@@ -122,12 +142,10 @@ technical-doc-assistant/
 | FastAPI - `tutorial/query-params.md` | Markdown | 3 | idem |
 | Python - Built-in Exceptions | HTML | 21 | https://docs.python.org/3/library/exceptions.html |
 | Python - The Python Tutorial | HTML | 5 | https://docs.python.org/3/tutorial/index.html |
-| Python - Guide Python | PDF | 1 | https://webusers.i3s.unice.fr/~comet/SUPPORTS/Nice-EPU-GB3-BPPP/BPPP-TD0-installPython.pdf  |
 | Users API (spécification OpenAPI de test) | YAML | 1 | Créé pour ce projet |
 
 **Licences** : documentation FastAPI sous licence MIT ; documentation Python sous licence de la Python Software Foundation ; `users_api.yaml` est une donnée originale créée pour le projet extraire d’un de mes anciens projets (licence libre) 
 
-**Format PDF** : Guide python en fichier PDF dans `BP-Python.pdf`;  Le chargeur `src/ingestion/pdf_loader.py` (PyMuPDF, extraction page par page) est fourni .
 
 ### Reconstituer le corpus si `data/raw/` est absent
 
@@ -135,11 +153,9 @@ technical-doc-assistant/
 # Documentation FastAPI (clone partiel du dossier docs/en/docs)
 git clone --depth 1 --filter=blob:none --sparse https://github.com/fastapi/fastapi.git temp-fastapi
 cd temp-fastapi && git sparse-checkout set docs/en/docs && cd ..
-# Copier index.md et tutorial/{first-steps,path-params,handling-errors,body,query-params}.md
-# vers data/raw/markdown/fastapi/ (et .../tutorial/)
+
 ```
 
-Les deux pages HTML Python (`python_exceptions.html`, `python_tutorial.html`) s'enregistrent depuis les URL ci-dessus dans `data/raw/html/`.
 
 ---
 
@@ -161,7 +177,6 @@ cd technical-doc-assistant
 # 2. Créer et activer l'environnement virtuel
 python -m venv .venv
 .venv\Scripts\activate            # Windows PowerShell
-# source .venv/bin/activate       # Linux / macOS
 
 # 3. Installer les dépendances
 pip install -r requirements.txt
@@ -172,7 +187,14 @@ ollama pull qwen3:1.7b
 
 Au premier lancement, le modèle d'embedding `multi-qa-MiniLM-L6-cos-v1` (≈ 90 Mo) est téléchargé automatiquement depuis Hugging Face.
 
-> Aucune clé API ni variable d'environnement n'est requise.
+Pour le mode agentique, `.env` :
+
+```
+TAVILY_API_KEY=votre_cle_ici
+OLLAMA_MODEL=qwen3:1.7b
+OLLAMA_BASE_URL=http://localhost:11434
+SQL_DB_PATH=data/sql/technical_docs.db
+```
 
 ---
 
@@ -187,10 +209,16 @@ python -m src.ingestion.document_processor      # data/processed/documents.json 
 python -m src.preprocessing.process_chunks      # data/processed/chunks.json     (72 chunks)
 ```
 
+Base SQL du mode agentique :
+
+```powershell
+python -m src.sql_db.seed_data
+```
+
 ### 6.2 Démarrer Ollama
 
 ```powershell
-ollama serve        # dans un terminal séparé, si le service n'est pas déjà actif
+ollama serve       
 ```
 
 ### 6.3 Lancer l'interface
@@ -205,7 +233,9 @@ Ouvrir http://localhost:8501, saisir une question en anglais (ex. *« How can I 
 - l'onglet **Chunks récupérés** : passages utilisés, identifiants, source et score ;
 - l'onglet **Debug** : contexte brut et prompt envoyés au LLM.
 
-La barre latérale permet de choisir le retriever, `top_k`, le modèle Ollama et la température.
+Le mode « RAG classique » ou « Agentic RAG » se choisit dans l'interface. En mode agentique, les sources et la trace des agents sont affichées.
+
+La barre latérale permet aussi de choisir le retriever, `top_k`, le modèle Ollama et la température.
 
 ### 6.4 Utiliser le pipeline en ligne de commande
 
@@ -253,17 +283,17 @@ for s in result["sources"]:
 - **2 160 jugements de pertinence** (30 questions × 72 chunks), échelle 0 à 3 ; un chunk est considéré pertinent à partir de **2** (`data/evaluation/relevance_judgments_completed.csv`).
 - Les métriques de classement sont calculées sur les **24 questions répondables** ; les 6 questions hors corpus n'ont aucun chunk pertinent et sont évaluées séparément (comportement d'abstention).
 - Métriques : **MRR**, **Precision@k**, **nDCG@k**, **Recall@k**.
-- Les modèles d'embedding sont pré-entraînés et non ajustés sur le corpus : il n'y a pas de jeu d'entraînement, donc pas de fuite entre entraînement et évaluation.
+- Les modèles d'embedding sont pré-entraînés et non ajustés sur le corpus : il n'y a pas de jeu d'entraînement. Les réglages (alpha, seuil, modèle) ont toutefois été étudiés sur ces mêmes questions : les scores sont optimistes.
 
 ### 8.2 Commandes
 
 ```powershell
 python -m src.evaluation.validate_judgments     # vérifie la cohérence des jugements
 python -m src.evaluation.run_evaluation         # BM25, TF-IDF, hybride, sémantique, cross-encoder
-python tune_alpha.py                            # balayage du poids alpha de l'hybride
-python evaluate_all.py                          # comparaison de configurations
-python error_analysis.py                        # results/error_analysis_report.txt
-python run_rag_evaluation.py                    # génération RAG sur les 30 questions (Ollama requis)
+python -m tests.tune_alpha                      # poids alpha de l'hybride
+python -m tests.evaluate_all                    # comparaison de configurations
+python -m tests.error_analysis                  # results/error_analysis.csv
+python -m tests.run_rag_evaluation              # génération RAG 
 ```
 
 La génération sur 30 questions prend plusieurs minutes par question sur CPU avec `qwen3:1.7b`.
@@ -281,7 +311,7 @@ La génération sur 30 questions prend plusieurs minutes par question sur CPU av
 | Sémantique multi-qa + Query Expansion | 0.847 | 0.625 | 0.573 | 0.256 |
 | Hybride pondéré α = 0.7 (multi-qa) | 0.785 | 0.667 | 0.549 | 0.274 |
 
-*Sources : les cinq premières lignes proviennent de `results/retriever_evaluation_summary.csv`. Les trois dernières sont recalculées sur les mêmes 24 questions à partir des sorties de `evaluate_all.py` (moyenne sur 30 questions avec 0 pour les 6 questions hors corpus, ramenée à 24 par le facteur 30/24). Ce recalcul reproduit exactement les valeurs officielles de BM25 (0.514 / 0.417 / 0.342).*
+*Sources :  `results/retriever_evaluation_summary.csv` et `results/evaluation_improved.csv` . Les trois dernières sont recalculées sur les mêmes questions à partir des sorties de `evaluate_all.py`
 
 ### 8.4 Balayage du poids alpha (hybride pondéré, multi-qa, 24 questions)
 
@@ -309,7 +339,6 @@ Le passage de `top_k = 3` à `top_k = 5` (mesuré avec la Query Expansion activ�
 - BM25 seul est nettement plus faible, et la fusion RRF ramène ses erreurs dans le classement : les deux méthodes se trompent sur les mêmes questions reformulées.
 - Le **cross-encoder** (`cross-encoder/ms-marco-MiniLM-L-6-v2`) dégrade les résultats (MRR 0.875 → 0.806) et multiplie la latence par presque 50.
 - La **Query Expansion** par dictionnaire de synonymes dégrade le MRR.
--  Avec 24 questions, un seul changement de rang modifie le MRR de plusieurs centièmes : les écarts de l'ordre de 0.01 à 0.05 (par exemple entre les deux modèles d'embedding) sont à lire comme des **tendances**, pas comme des différences établies.
 
 ### 8.7 Génération
 
@@ -320,7 +349,7 @@ Les réponses sur les 30 questions sont enregistrées dans `results/rag_generati
 
 ### 8.8 Analyse d'erreurs
 
-Rapport complet : `results/error_analysis_report.txt`. Principales catégories :
+Détail : `results/error_analysis.csv` . Exemples :
 
 | Catégorie | Exemple | Cause probable |
 |---|---|---|
@@ -329,14 +358,34 @@ Rapport complet : `results/error_analysis_report.txt`. Principales catégories :
 
 ---
 
+### 8.9 RAG classique contre RAG agentique
+
+```powershell
+python -m src.evaluation.compare_rag_vs_agentic   # 10 questions, 3 variantes
+python -m src.evaluation.generate_report          # tableaux et graphiques
+```
+
+Résultats dans `results/agentic_vs_classic/`. 
+
+
+| Mesure | Classique | Agentique, documents | Agentique complet |
+|---|---|---|---|
+| Durée (s) | 174 | 507 | 650 |
+| Tokens | 3 598 | 10 206 | 11 987 |
+| Pertinence, juge (/3) | 2,44 | 2,11 | 2,78 |
+| Fondement, juge (/3) | 2,11 | 2,00 | 2,78 |
+| Note relue avec une IA (/3) | 1,33 | 1,44 | 1,67 |
+
+Le juge utilise le même petit modèle que le système. 
+---
+
 ## 9. Limites connues
 
 - **Corpus restreint** (72 chunks, 3 sources) : les conclusions sur BM25 et l'hybride ne sont pas généralisables à un grand corpus hétérogène.
 - **Petit LLM local** : `qwen3:1.7b` peut mélanger français et anglais, citer des **URL de documentation inventées** dans la section « sources ». Les sources fiables sont les identifiants `chunk_id` et l'onglet *Chunks récupérés*.
-- **Abstention portée par le prompt uniquement** : il n'y a pas de seuil de confiance sur le score de similarité en amont du LLM.
-- **Pas d'historique de conversation** dans l'interface actuelle : chaque question est traitée indépendamment.
+- **Mode agentique lent** (jusqu'à environ 39 minutes sur la question la plus complexe) ; le relecteur ne détecte pas toutes les erreurs. ( raison de CPU et mon PC)
+- **Filtre d'entrée par mots-clés** : facile à contourner et parfois trop strict.
 - **Index FAISS reconstruit à chaque démarrage** (quelques secondes pour 72 chunks) ; pas de persistance sur disque.
-- **Évaluation de la génération non systématique** : les réponses sont analysées qualitativement ; il n'y a pas de score automatique de fidélité aux sources.
 
 ### Pistes d'amélioration
 
@@ -344,7 +393,6 @@ Rapport complet : `results/error_analysis_report.txt`. Principales catégories :
 2. HyDE (document hypothétique) pour combler l'écart de vocabulaire.
 3. Titre de section ajouté au contenu des chunks pour lever l'ambiguïté entre documents voisins.
 4. Passer à un LLM plus grand (ex. API Groq ou modèle Ollama plus large).
-5. Évaluation humaine de la fidélité et de l'exactitude sur un échantillon de réponses.
 
 ---
 
@@ -364,12 +412,11 @@ Rapport complet : `results/error_analysis_report.txt`. Principales catégories :
 
 **Reproductibilité**
 
-- Dépendances et versions : `requirements.txt` (versions fixées).
+- Dépendances et versions : `requirements.txt` 
 - Les embeddings et les classements de retrieval sont déterministes ; la génération du LLM (`temperature = 0.1`) ne l'est pas strictement.
 - Configuration de référence : `multi-qa-MiniLM-L6-cos-v1`, FAISS `IndexFlatIP`, chunks 2 000 / 300, `qwen3:1.7b` via Ollama. Expériences réalisées en décembre 2026.
 
-**Données** : voir §4 pour la provenance et les licences. Aucune donnée personnelle n'est utilisée.
 
-**Usage de l'IA générative** : Le modèle **Qwen3 (Ollama)** est un composant du système lui-même. Les résultats rapportés proviennent des exécutions du code de ce dépôt.
+**Usage de l'IA générative** : **Qwen3 (Ollama)** est un composant du système.
 
 ---

@@ -1,9 +1,3 @@
-"""
-app.py  —  Interface Streamlit pour le Technical Doc Assistant
-==============================================================
-Design SaaS moderne · Pipeline RAG sur documentation technique
-"""
-
 import sys
 from pathlib import Path
 import re
@@ -18,9 +12,7 @@ import time
 import streamlit as st
 from src.rag.rag_pipeline import RAGPipeline
 
-# ─────────────────────────────────────────────────────────
-# Configuration de la page
-# ─────────────────────────────────────────────────────────
+
 
 st.set_page_config(
     page_title="DocMind — Technical Assistant",
@@ -29,9 +21,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ─────────────────────────────────────────────────────────
-# CSS — Thème SaaS moderne
-# ─────────────────────────────────────────────────────────
+
 
 st.markdown("""
 <style>
@@ -66,6 +56,30 @@ html, body, [data-testid="stAppViewContainer"] {
 /* ── Masquer éléments par défaut Streamlit ── */
 #MainMenu, footer, header { visibility: hidden !important; }
 [data-testid="stDecoration"] { display: none !important; }
+/* Le bouton de repli/dépli de la sidebar fait partie du header masqué
+   ci-dessus : on le remet explicitement visible pour pouvoir toujours
+   rouvrir la sidebar si elle se replie. */
+[data-testid="stSidebarCollapsedControl"] {
+    visibility: visible !important;
+    display: flex !important;
+    z-index: 999999 !important;
+}
+/* Solution définitive : on empêche la sidebar de se replier du tout,
+   quel que soit l'état interne de Streamlit (transform/width appliqués
+   quand elle est "collapsed"). */
+[data-testid="stSidebar"] {
+    min-width: 320px !important;
+    width: 320px !important;
+    transform: none !important;
+    visibility: visible !important;
+    position: relative !important;
+}
+[data-testid="stSidebar"][aria-expanded="false"] {
+    min-width: 320px !important;
+    width: 320px !important;
+    margin-left: 0 !important;
+    transform: none !important;
+}
 
 /* ── Sidebar ── */
 [data-testid="stSidebar"] {
@@ -156,18 +170,44 @@ html, body, [data-testid="stAppViewContainer"] {
 }
 
 /* ── Zone de texte ── */
-[data-testid="stTextArea"] > div > div > textarea {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border) !important;
+[data-testid="stTextArea"] div[data-baseweb="textarea"],
+[data-testid="stTextArea"] div[data-baseweb="base-input"] {
+    background-color: var(--bg-card) !important;
     border-radius: var(--radius) !important;
+}
+[data-testid="stTextArea"] textarea {
+    background-color: var(--bg-card) !important;
     color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--text-primary) !important;
     font-size: 0.95rem !important;
     padding: 14px 16px !important;
-    transition: border-color 0.2s !important;
 }
-[data-testid="stTextArea"] > div > div > textarea:focus {
-    border-color: var(--primary) !important;
-    box-shadow: 0 0 0 2px rgba(99,102,241,0.2) !important;
+[data-testid="stTextArea"] textarea::placeholder {
+    color: var(--text-secondary) !important;
+    -webkit-text-fill-color: var(--text-secondary) !important;
+}
+[data-testid="InputInstructions"] { color: var(--text-muted) !important; }
+
+/* ── Liste déroulante (retriever) ── */
+[data-testid="stSelectbox"] div[data-baseweb="select"] * {
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+}
+
+/* ── Blocs de code et code en ligne (réponses, chunks) ── */
+[data-testid="stCode"], [data-testid="stCode"] pre,
+[data-testid="stMarkdownContainer"] pre, [data-testid="stJson"] {
+    background-color: var(--bg-card) !important;
+    border-radius: var(--radius-sm) !important;
+}
+[data-testid="stCode"] code, [data-testid="stMarkdownContainer"] pre code {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+[data-testid="stMarkdownContainer"] :not(pre) > code {
+    background-color: var(--bg-card2) !important;
+    color: #a5b4fc !important;
 }
 
 /* ── Expander ── */
@@ -360,9 +400,7 @@ hr { border-color: var(--border) !important; }
 """, unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────────────────
-# Chargement des retrievers (cache)
-# ─────────────────────────────────────────────────────────
+
 
 CHUNKS_PATH = Path("data/processed/chunks.json")
 
@@ -391,9 +429,7 @@ def load_weighted_hybrid():
     return HybridRetriever(alpha=0.7, mode="weighted_rrf")
 
 
-# ─────────────────────────────────────────────────────────
-# Sidebar
-# ─────────────────────────────────────────────────────────
+
 
 PERF_DATA = {
     "Semantic (FAISS)"           : {"MRR": 0.711, "P@3": 0.556, "nDCG@3": 0.497},
@@ -411,6 +447,15 @@ with st.sidebar:
         unsafe_allow_html=True
     )
     st.markdown('</div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="section-label">⚙️ Mode</div>', unsafe_allow_html=True)
+    app_mode = st.radio(
+        "Mode",
+        options=["RAG classique", "Agentic RAG (multi-sources)"],
+        index=0,
+        label_visibility="collapsed",
+    )
+    st.markdown("---")
 
     st.markdown('<div class="section-label">🔍 Retriever</div>', unsafe_allow_html=True)
     retriever_choice = st.selectbox(
@@ -459,9 +504,7 @@ with st.sidebar:
     )
 
 
-# ─────────────────────────────────────────────────────────
-# Hero header
-# ─────────────────────────────────────────────────────────
+
 
 st.markdown("""
 <div class="hero-header">
@@ -476,9 +519,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────────────────
-# Exemples de questions
-# ─────────────────────────────────────────────────────────
+
 
 EXAMPLE_QUERIES = [
     ("🛣️", "How can I declare a path parameter in FastAPI?"),
@@ -522,11 +563,84 @@ with st.form("question_form", clear_on_submit=False):
         )
 
 
-# ─────────────────────────────────────────────────────────
-# Traitement
-# ─────────────────────────────────────────────────────────
 
-if submitted and question.strip():
+
+if submitted and question.strip() and app_mode == "Agentic RAG (multi-sources)":
+    question = question.strip()
+
+    from src.agentic.graph import run_agentic_rag
+
+    t0 = time.perf_counter()
+    with st.spinner("🤖 Orchestration multi-agents en cours (Documents / SQL / Web)… peut prendre plusieurs minutes en local"):
+        result = run_agentic_rag(question)
+    total_s = time.perf_counter() - t0
+
+    st.markdown("---")
+
+    mc1, mc2, mc3, mc4 = st.columns(4)
+    mc1.metric("⏱️ Temps total", f"{total_s:.1f} s")
+    mc2.metric("📚 Sources utilisées", f"{len(result['sources'])}")
+    mc3.metric("🔁 Étapes agent", f"{len(result['trace'])}")
+    mc4.metric("🔎 Révisions", f"{result.get('revision_count', 0)}")
+
+    st.markdown('<div style="height:16px;"></div>', unsafe_allow_html=True)
+
+    tab_answer, tab_sources, tab_trace = st.tabs(
+        ["💬 Réponse", "📂 Sources", "🛠️ Trace des agents"]
+    )
+
+    with tab_answer:
+        answer = result["answer"]
+        is_abstention = "Je ne trouve pas" in answer or "insufficient" in answer.lower()
+        if result.get("error"):
+            st.error(f"⚠️ Une erreur est survenue pendant l'orchestration : {result['error']}")
+        if is_abstention:
+            st.markdown(
+                '<div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);'
+                'border-left:4px solid #f59e0b;border-radius:12px;padding:16px 20px;'
+                'color:#fbbf24;font-size:0.9rem;">⚠️ '
+                + answer + '</div>',
+                unsafe_allow_html=True
+            )
+        else:
+            st.markdown(answer)
+
+        st.markdown(
+            '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">'
+            '<span class="info-pill">🧩 Architecture Multi-Agent</span>'
+            f'<span class="info-pill">📄 {len(result["sources"])} sources</span>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+
+    with tab_sources:
+        if result["sources"]:
+            for i, src in enumerate(result["sources"], 1):
+                tool = src.get("tool", "?")
+                if tool == "document_search":
+                    label = f"📝 {src.get('document_title', '?')} — {src.get('chunk_id', '?')}"
+                    detail = f"Score: {src.get('score', 0):.4f} · Fichier: {src.get('filename', '?')}"
+                else:
+                    label = f"🌐 {src.get('title', '?')}"
+                    detail = src.get("url", "")
+                with st.expander(f"{i}. {label}", expanded=False):
+                    st.markdown(detail)
+        else:
+            st.info("Aucune source documentaire/web n'a été utilisée pour cette réponse (ex: réponse basée uniquement sur la base SQL, ou abstention).")
+
+    with tab_trace:
+        st.markdown("#### Journal des actions de l'orchestrateur (traçabilité)")
+        for i, step in enumerate(result["trace"], 1):
+            agent = step.get("agent", "?")
+            action = step.get("action", "?")
+            icon = {
+                "orchestrator": "🧭", "doc_agent": "📝", "sql_agent": "🗄️",
+                "web_agent": "🌐", "reviewer": "🔎", "guardrail": "🛡️",
+            }.get(agent, "⚙️")
+            with st.expander(f"{i}. {icon} {agent} → {action}", expanded=False):
+                st.json(step)
+
+elif submitted and question.strip() and app_mode == "RAG classique":
     question = question.strip()
 
     with st.spinner("Chargement du retriever…"):
@@ -649,13 +763,11 @@ if submitted and question.strip():
             with st.expander(f"[{m['role'].upper()}]", expanded=False):
                 st.text(m["content"])
 
-elif submitted and not question.strip():
+if submitted and not question.strip():
     st.warning("⚠️ Veuillez entrer une question avant de lancer la recherche.")
 
 
-# ─────────────────────────────────────────────────────────
-# Footer
-# ─────────────────────────────────────────────────────────
+
 
 st.markdown(
     '<div class="footer-bar">'

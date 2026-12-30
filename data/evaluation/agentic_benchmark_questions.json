@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Q1",
+    "question": "How do I handle HTTP 404 errors in FastAPI?",
+    "category": "doc_only",
+    "expected_sources": ["doc"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q2",
+    "question": "How can I validate a request body with Pydantic?",
+    "category": "doc_only",
+    "expected_sources": ["doc"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q3",
+    "question": "What happens when a Python KeyError is raised?",
+    "category": "doc_only",
+    "expected_sources": ["doc"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q4",
+    "question": "What is the difference between path and query parameters in FastAPI?",
+    "category": "doc_only",
+    "expected_sources": ["doc"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q5",
+    "question": "Combien de documents y a-t-il pour chaque format (markdown, html, yaml, pdf) ?",
+    "category": "sql_only",
+    "expected_sources": ["sql"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q6",
+    "question": "Quel document a le score de pertinence moyen le plus élevé parmi ses chunks ?",
+    "category": "sql_only",
+    "expected_sources": ["sql"],
+    "complexity": "complex"
+  },
+  {
+    "id": "Q7",
+    "question": "Quelle est la dernière version stable de FastAPI publiée ?",
+    "category": "web_only",
+    "expected_sources": ["web"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q8",
+    "question": "Quelles sont les principales alternatives à FastAPI en Python aujourd'hui ?",
+    "category": "web_only",
+    "expected_sources": ["web"],
+    "complexity": "simple"
+  },
+  {
+    "id": "Q9",
+    "question": "Comment déclarer un path parameter en FastAPI, et combien de documents proviennent de la source FastAPI dans le corpus ?",
+    "category": "doc_sql",
+    "expected_sources": ["doc", "sql"],
+    "complexity": "complex"
+  },
+  {
+    "id": "Q10",
+    "question": "Comment valider les paramètres de requête (query parameters) en FastAPI, et est-ce que la dernière version de FastAPI a changé cette façon de faire ?",
+    "category": "doc_web",
+    "expected_sources": ["doc", "web"],
+    "complexity": "complex"
+  }
+]

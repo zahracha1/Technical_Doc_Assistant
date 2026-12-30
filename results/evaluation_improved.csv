@@ -6,8 +6,10 @@ Semantic + QE (top_k=5),0.6927777777777777,0.48000000000000004,0.470035548472223
 
 #avec le nouveau modele 
 perf = {
-    "Semantic (FAISS)"           : {"MRR": 0.711, "P@3": 0.556, "nDCG@3": 0.497},
+    "Semantic (FAISS)" : all-MiniLM-L6-v2   : {"MRR": 0.875, "P@3": 0.653, "nDCG@3": 0.617},
+    "Semantic (FAISS)" : multi-qa-MiniLM-L6-cos-v1   : {"MRR": 0.889, "P@3": 0.694, "nDCG@3": 0.621},
     "BM25"                       : {"MRR": 0.411, "P@3": 0.333, "nDCG@3": 0.274},
     "Hybrid (BM25 + Semantic)"   : {"MRR": 0.628, "P@3": 0.500, "nDCG@3": 0.412},
     "Hybrid Pondéré (alpha=0.7)" : {"MRR": 0.628, "P@3": 0.500, "nDCG@3": 0.412},
 }
+

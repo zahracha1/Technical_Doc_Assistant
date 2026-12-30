@@ -1,0 +1,176 @@
+{
+  "Q1::classic": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée sur les sources fournies. Elle explique clairement comment gérer les erreurs 404 en utilisant l'exception HTTPException avec un message détaillé, et elle cite correctement les documents mentionnés pour soutenir ses points."
+  },
+  "Q1::agentic_doc_only": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée, utilisant directement les sources fournies pour expliquer chaque méthode de gestion des erreurs 404 dans FastAPI."
+  },
+  "Q1::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est précise et basée sur les sources fournies, couvrant les deux approches principales (mécanismes intégrés et personnalisés) pour gérer les erreurs 404 en FastAPI, avec des exemples et des détails alignés avec les documents."
+  },
+  "Q2::classic": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "The answer is highly relevant and grounded in the provided sources. It correctly explains how to validate a request body with Pydantic in FastAPI, using examples from the given documents. The explanation of validation errors and the example code are all supported by the sources provided."
+  },
+  "Q2::agentic_doc_only": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est directement basée sur les sources fournies et répond exactement à la question posée."
+  },
+  "Q2::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien supportée par les sources fournies. Elle couvre tous les points clés de validation avec Pydantic dans FastAPI, y compris la définition de modèles, l'utilisation de la décorateur Body, la gestion des erreurs et des vérifications personnalisées. Les exemples et les explications sont alignés avec les sources mentionnées, sans aucune hallucination."
+  },
+  "Q3::classic": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée sur les sources fournies. Elle explique correctement le comportement de KeyError, en mentionnant le contexte, la classe parente et l'attribut associé, tout en respectant les sources données."
+  },
+  "Q3::agentic_doc_only": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est directement issue du document fourni et répond exactement à la question posée. Elle est rélevante et bien fondée."
+  },
+  "Q3::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est directement basée sur le document fourni, qui explique précisément ce que le KeyError est, quand il est levé et comment il est géré. La réponse répond exactement à la question posée sans ajouter de nouvelles informations ou s'appuyer sur des connaissances générales."
+  },
+  "Q4::classic": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée sur les sources fournies. Elle résume correctement les différences entre les paramètres de chemin et les paramètres de requête dans FastAPI, en mentionnant leur localisation, leur détection, leur usage et les valeurs par défaut. Les informations sont exactes et supportées par les documents fournis."
+  },
+  "Q4::agentic_doc_only": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est précise et couvre tous les points clés mentionnés dans les sources, avec une structure claire et des exemples pertinents."
+  },
+  "Q4::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est directement basée sur les sources fournies et répond exactement à la question posée. Elle explique les différences entre les paramètres de chemin et de requête en FastAPI, avec des exemples et des détails précis, sans inventer de nouvelles informations."
+  },
+  "Q5::classic": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est correcte en termes de nombre de documents par format, bien que le système ait mentionné qu'il ne trouve pas suffisamment d'informations. Cependant, les sources fournies montrent clairement que le nombre de documents markdown est de 4, et les autres formats (HTML, YAML, PDF) n'ont pas de documents. La réponse est donc précise et supportée par les sources."
+  },
+  "Q5::agentic_doc_only": {
+    "relevance": 0,
+    "groundedness": 0,
+    "hallucination_detected": false,
+    "comment": "La réponse est basée sur des sources non fournies et ne peut donc pas être considérée comme fondée. Elle est également inappropriée en termes de rélevance, car elle ne répond pas à la question posée."
+  },
+  "Q5::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est directement issue des données SQL fournies et répond exactement à la question posée."
+  },
+  "Q6::classic": {
+    "relevance": 3,
+    "groundedness": 1,
+    "hallucination_detected": false,
+    "comment": "La réponse est correcte en identifiant DOCUMENT 1 comme le seul lien direct à la question, mais elle ne mentionne pas d'autres documents, ce qui affecte la groundedness. Cependant, la réponse est correcte et soutenue par les sources fournies."
+  },
+  "Q6::agentic_doc_only": {
+    "relevance": 0,
+    "groundedness": 0,
+    "hallucination_detected": false,
+    "comment": "La réponse est vague et ne répond pas à la question posée, car il n'y a pas de sources fournies pour évaluer le score de pertinence. Les sources sont indiquées comme une base SQL, mais elles ne contiennent pas de données concrètes, ce qui rend l'évaluation impossible."
+  },
+  "Q6::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse répond directement à la question en mentionnant le document 'Users API' avec un score de 0.7333, supportée par la source fournie. Il n'y a pas d'erreur ou de création de connaissances nouvelles."
+  },
+  "Q7::classic": {
+    "relevance": 0,
+    "groundedness": 0,
+    "hallucination_detected": true,
+    "comment": "La réponse ne trouve pas de sources spécifiques sur la version stable de FastAPI, donc elle est inappropriée."
+  },
+  "Q7::agentic_doc_only": {
+    "relevance": 3,
+    "groundedness": 2,
+    "hallucination_detected": false,
+    "comment": "La réponse est pertinente car elle répond à la question posée concernant la version stable de FastAPI, malgré l'absence d'informations dans les sources fournies. La groundedness est 2 car l'information n'est pas disponible dans les sources, donc la réponse est basée sur l'absence d'informations, non sur les sources."
+  },
+  "Q7::agentic_full": {
+    "relevance": 1,
+    "groundedness": 1,
+    "hallucination_detected": true,
+    "comment": "La réponse est basée sur des connaissances générales et non sur les sources fournies, ce qui constitue une hallucination."
+  },
+  "Q8::classic": {
+    "relevance": 1,
+    "groundedness": 0,
+    "hallucination_detected": true,
+    "comment": "La réponse est pertinente car elle répond à la question posée, mais elle manque de données sur les alternatives à FastAPI. Cependant, les sources fournies ne mentionnent pas de frameworks alternatifs, donc elle n'est pas fondée sur les documents fournis."
+  },
+  "Q8::agentic_doc_only": {
+    "relevance": 1,
+    "groundedness": 1,
+    "hallucination_detected": true,
+    "comment": "La réponse est vague et ne répond pas à la question posée, car il n'y a pas de sources pour soutenir l'affirmation. Le système affirme qu'il n'y a pas d'alternatives, mais cela n'est pas supporté par les sources fournies."
+  },
+  "Q8::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée, avec une liste complète des alternatives à FastAPI en Python, chacune accompagnée de ses caractéristiques et de son contexte d'utilisation, tout en respectant les sources fournies."
+  },
+  "Q9::agentic_doc_only": {
+    "relevance": 1,
+    "groundedness": 0,
+    "hallucination_detected": true,
+    "comment": "La réponse est correcte dans la mesure où il est indiqué qu'il n'y a pas de source disponible pour répondre aux questions. Cependant, les questions posées ne sont pas traitées, ce qui réduit la pertinence. La groundedness est 0 car il n'y a pas de source pour soutenir l'argumentation."
+  },
+  "Q9::agentic_full": {
+    "relevance": 2,
+    "groundedness": 1,
+    "hallucination_detected": false,
+    "comment": "La réponse est correcte pour décrire la manière de déclarer un path parameter en FastAPI, mais elle ne fournit pas de contexte sur pourquoi il y a 6 documents. Cependant, le nombre 6 est explicitement mentionné dans la source fournie, donc la groundedness est correcte."
+  },
+  "Q10::classic": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée sur les sources fournies. Elle explique clairement comment valider les paramètres de requête en FastAPI, en mentionnant les annotations de type, les valeurs par défaut et les exemples de comportement. Les sources (DOCUMENTS 2, 4, 5) confirment que la logique reste la même, sans indication de modification dans la dernière version. Aucune hallucination n'est détectée."
+  },
+  "Q10::agentic_doc_only": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est très pertinente et bien fondée sur les sources fournies. Elle explique clairement les règles de validation des paramètres de requête en FastAPI, mentionne la précedence, les types de paramètres et les options, tout en confirmant que la dernière version (0.6.1) n'a pas de changement. Les informations sont directement issues des documents du tutoriel FastAPI, ce qui confère une bonne fondation."
+  },
+  "Q10::agentic_full": {
+    "relevance": 3,
+    "groundedness": 3,
+    "hallucination_detected": false,
+    "comment": "La réponse est directement répondant à la question posée et est basée sur les sources fournies. Elle mentionne les règles de validation des paramètres de requête en FastAPI, sans ajouter de nouvelles informations non supportées. Les sources indiquent que la dernière version (v0.66.1) ne présente pas de changement dans cette approche, ce qui confirme l'exactitude de la réponse."
+  }
+}

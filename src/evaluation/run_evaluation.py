@@ -59,7 +59,7 @@ def main():
         errors="raise"
     )
 
-    # Une ligne de métadonnées par question.
+    
     queries = (
         judgments[
             [
@@ -86,7 +86,7 @@ def main():
 
     hybrid = HybridRetriever(k=60)
 
-    # Initialiser TF-IDF
+    
     tfidf = TFIDFRetriever()
 
     # Initialiser Cross-Encoder en réutilisant Semantic
@@ -120,12 +120,12 @@ def main():
         print(f"\nQuestion : {query_id}")
         print(question)
 
-        # Tous les jugements associés à cette question.
+        
         query_judgments = judgments[
             judgments["query_id"] == query_id
         ]
 
-        # Dictionnaire : chunk_id -> relevance_score
+        
         relevance_by_chunk = dict(
             zip(
                 query_judgments["chunk_id"],
@@ -156,8 +156,8 @@ def main():
                 for result in retrieved_results
             ]
 
-            # Scores de pertinence des chunks retournés,
-            # dans le même ordre que le classement.
+            
+            
             ranked_relevances = [
                 relevance_by_chunk.get(chunk_id, 0)
                 for chunk_id in ranked_chunk_ids
@@ -194,9 +194,7 @@ def main():
 
             else:
 
-                # Les questions hors corpus n'ont pas de
-                # chunks pertinents : les métriques de
-                # classement classiques ne s'appliquent pas.
+             
                 result_row.update({
                     "precision_at_3": None,
                     "recall_at_3": None,
@@ -213,7 +211,7 @@ def main():
                 f"temps={elapsed_ms:.2f} ms"
             )
 
-    # Résultats détaillés.
+    
     per_query_df = pd.DataFrame(per_query_results)
 
     per_query_path = (
@@ -226,8 +224,7 @@ def main():
         encoding="utf-8-sig"
     )
 
-    # Moyennes calculées uniquement sur les questions
-    # pour lesquelles une réponse existe dans le corpus.
+    
     answerable_results = per_query_df[
         per_query_df["expected_answerable"]
     ]

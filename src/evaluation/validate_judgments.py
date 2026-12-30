@@ -15,19 +15,19 @@ def main():
     if missing_columns:
         raise ValueError(f"Colonnes manquantes dans les jugements : {sorted(missing_columns)}")
 
-    # Scores : entiers de 0 à 3, sans valeur manquante.
+    
     scores = pd.to_numeric(judgments["relevance_score"], errors="coerce")
     missing_scores = int(scores.isna().sum())
     invalid_scores = int((~scores.isin([0, 1, 2, 3])).sum())
 
-    # Un seul jugement par paire question/chunk.
+    
     duplicate_pairs = int(judgments.duplicated(["query_id", "chunk_id"]).sum())
 
-    # Vérifier les identifiants de chunks.
+    
     known_chunks = set(chunks["chunk_id"].astype(str))
     unknown_chunks = sorted(set(judgments["chunk_id"].astype(str)) - known_chunks)
 
-    # Vérifier le produit cartésien attendu : chaque question × chaque chunk.
+    
     query_ids = set(judgments["query_id"].astype(str))
     chunk_ids = set(chunks["chunk_id"].astype(str))
     expected_pairs = len(query_ids) * len(chunk_ids)
@@ -36,8 +36,7 @@ def main():
         ["query_id", "chunk_id"]
     ).shape[0]
 
-    # Vérifier les questions non répondables : tous les scores doivent être 0
-    # uniquement si expected_answerable=False est bien défini dans le fichier.
+   
     out_rows = judgments[judgments["expected_answerable"].astype(str).str.lower().isin(
         ["false", "0", "no"]
     )]
